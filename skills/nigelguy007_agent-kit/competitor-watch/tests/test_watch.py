@@ -87,6 +87,49 @@ class FetchTests(unittest.TestCase):
         self.assertIn("down", result["error"])
 
 
+def _http_error(code):
+    return watch.urllib.error.HTTPError("https://acme.example/robots.txt", code, "x", {}, None)
+
+
+def _robots_response(text):
+    response = mock.MagicMock()
+    response.read.return_value = text.encode()
+    response.__enter__.return_value = response
+    return response
+
+
+class RobotsTests(unittest.TestCase):
+    url = "https://acme.example/pricing"
+
+    def check(self, **kwargs):
+        with mock.patch.object(watch.urllib.request, "urlopen", **kwargs) as opened:
+            result = watch.robots_allows(self.url)
+        return result, opened
+
+    def test_sends_our_user_agent(self):
+        _, opened = self.check(return_value=_robots_response("User-agent: *\nAllow: /\n"))
+        request = opened.call_args[0][0]
+        self.assertEqual(request.get_header("User-agent"), watch.USER_AGENT)
+
+    def test_allow_and_disallow_rules_are_followed(self):
+        self.assertTrue(self.check(return_value=_robots_response("User-agent: *\nDisallow: /api/\n"))[0])
+        self.assertFalse(self.check(return_value=_robots_response("User-agent: *\nDisallow: /\n"))[0])
+
+    def test_missing_or_forbidden_robots_means_no_rules(self):
+        for code in (403, 404, 410):
+            self.assertTrue(self.check(side_effect=_http_error(code))[0], code)
+
+    def test_server_error_or_rate_limit_is_unknown_not_allowed(self):
+        for code in (429, 500, 503):
+            with self.assertRaises(watch.RobotsUnavailable):
+                self.check(side_effect=_http_error(code))
+
+    def test_unknown_robots_is_reported_as_error_by_fetch(self):
+        with mock.patch.object(watch, "robots_allows", side_effect=watch.RobotsUnavailable("503")):
+            result = watch.fetch_lines(self.url)
+        self.assertIn("robots.txt could not be checked", result["error"])
+
+
 class ThinPageTests(unittest.TestCase):
     def _fake_response(self, html):
         response = mock.MagicMock()

@@ -16,6 +16,7 @@ import json
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import urllib.robotparser
@@ -119,19 +120,37 @@ def record(state, name, url, lines, stamp):
     return dict(base, status=status, previous=last.stem, **d)
 
 
+class RobotsUnavailable(Exception):
+    """robots.txt could not be read, so whether the page may be fetched is unknown."""
+
+
 def robots_allows(url):
+    """Follow robots.txt the way major crawlers do: fetch it with our own user agent;
+    a missing or forbidden file (4xx) means no rules; a server error, rate limit or
+    network failure means we can't tell, so the caller must not fetch."""
     parts = urllib.parse.urlsplit(url)
-    robots = urllib.robotparser.RobotFileParser()
-    robots.set_url(f"{parts.scheme}://{parts.netloc}/robots.txt")
+    robots_url = f"{parts.scheme}://{parts.netloc}/robots.txt"
+    request = urllib.request.Request(robots_url, headers={"User-Agent": USER_AGENT})
     try:
-        robots.read()
-    except OSError:
-        return True  # robots.txt unreachable: treat as no restrictions, as crawlers conventionally do
-    return robots.can_fetch(USER_AGENT, url)
+        with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
+            text = response.read(500_000).decode("utf-8", errors="replace")
+    except urllib.error.HTTPError as exc:
+        if 400 <= exc.code < 500 and exc.code != 429:
+            return True
+        raise RobotsUnavailable(f"HTTP {exc.code}") from exc
+    except (OSError, ValueError) as exc:
+        raise RobotsUnavailable(str(exc)) from exc
+    parser = urllib.robotparser.RobotFileParser()
+    parser.parse(text.splitlines())
+    return parser.can_fetch(USER_AGENT, url)
 
 
 def fetch_lines(url):
-    if not robots_allows(url):
+    try:
+        allowed = robots_allows(url)
+    except RobotsUnavailable as exc:
+        return {"error": f"robots.txt could not be checked ({exc}); try again later"}
+    if not allowed:
         return {"error": "blocked by robots.txt"}
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,text/plain"})
     try:
