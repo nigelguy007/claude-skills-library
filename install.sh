@@ -31,6 +31,10 @@ bash "${SCRIPT_DIR}/scripts/setup_api_anything.sh"
 bash "${SCRIPT_DIR}/scripts/setup_agent_reach.sh"
 bash "${SCRIPT_DIR}/scripts/setup_watch_skill.sh"
 bash "${SCRIPT_DIR}/scripts/setup_openworker.sh"
+# Self-updating: a SessionStart hook pulls this library and reinstalls when the
+# default branch moves (scripts/autoupdate.sh). SKIP_AUTOUPDATE=1 opts out.
+chmod +x "${SCRIPT_DIR}/scripts/autoupdate.sh" 2>/dev/null || true
+python3 "${SCRIPT_DIR}/scripts/install_autoupdate_hook.py" || true
 
 if [ "${1:-}" = "--agents" ]; then
   shift
