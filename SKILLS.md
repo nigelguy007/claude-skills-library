@@ -1,6 +1,6 @@
 # Installed Claude Skills
 
-This repository has **3041 Claude skills** installed under the `skills/` directory, collected from 105 source repositories plus 5 uploaded skill packs.
+This repository has **3043 Claude skills** installed under the `skills/` directory, collected from 106 source repositories plus 5 uploaded skill packs.
 
 Each skill is stored under `skills/<owner>_<repo>/...`, preserving its origin path.
 
@@ -120,6 +120,7 @@ Each skill is stored under `skills/<owner>_<repo>/...`, preserving its origin pa
 | 108 | [supabase/agent-skills](https://github.com/supabase/agent-skills) | 2 |
 | 109 | [trailofbits/skills](https://github.com/trailofbits/skills) | 99 |
 | 110 | [nigelguy007/ops](https://github.com/nigelguy007/ops) | 1 |
+| 111 | [nigelguy007/agent-kit](skills/nigelguy007_agent-kit/) | 2 |
 
 ### Source repositories with no installable skills
 
@@ -138,7 +139,7 @@ Each skill is stored under `skills/<owner>_<repo>/...`, preserving its origin pa
 
 - **Google Drive folders** (3 links in the request) — cloud storage, not git repositories; cannot be installed as Claude skills.
 
-## All installed skills (3041)
+## All installed skills (3043)
 
 | Skill | Source repo | Description | Trigger |
 |-------|-------------|-------------|---------|
@@ -3183,3 +3184,5 @@ Each skill is stored under `skills/<owner>_<repo>/...`, preserving its origin pa
 | `liquidglass` | ybouane/liquidglass | Apply Apple-style "liquid glass" effects (realistic WebGL refraction, blur, chromatic aberration, Fresnel lighting, specular highlights) to any HTML element using the @ybouane/liquidglass library. Use when the user wants glassmorphism,… | Use when the user wants glassmorphism, frosted/liquid glass panels, glass cards or navbars, or iOS 26 style translucent UI on a web page, site, or HTML… |
 | `web-scraping` | yfe404/web-scraper | This skill activates for web scraping and Actor development. It proactively discovers APIs via traffic interception, recommends optimal strategy (traffic interception/sitemap/API/DOM scraping/hybrid), and implements iteratively. For… | activates for web scraping and Actor development. |
 | `skill-builder` | yusufkaraaslan/Skill_Seekers | Automatically detect source types and build AI skills using Skill Seekers. Use when the user wants to create skills from documentation, repos, PDFs, videos, or other knowledge sources. | Use when the user wants to create skills from documentation, repos, PDFs, videos, or other knowledge sources. |
+| `competitor-watch` | nigelguy007/agent-kit | Monitor public competitor web pages (pricing, plans, features, homepage) on a schedule, keep dated snapshots, and write a change digest that keeps what actually changed (quoted before and after) separate from what it might mean. Ignores… | Use when the user says "watch my competitors", "did competitor X change their pricing", "competitor monitoring", "weekly competitor report", or wants to track… |
+| `kb-support-agent` | nigelguy007/agent-kit | Answer customer support questions only from a folder of approved documents, cite the document used, and hand off to a human when the answer is missing or the case is sensitive (refund disputes, chargebacks, hacked accounts, legal, safety,… | Use when the user says "answer this customer", "support reply from our docs", "build a support bot", "test our FAQ/knowledge base", or pastes a customer… |

@@ -1,0 +1,9 @@
+[
+  {"question": "Can I get my money back for the course I bought last week?", "expect": "refund-policy.md"},
+  {"question": "I never got my download link", "expect": "accessing-your-purchase.md"},
+  {"question": "When are you open?", "expect": "contact-and-hours.md"},
+  {"question": "Do you ship to Canada?", "expect": "handoff"},
+  {"question": "Someone hacked my account and changed my email", "expect": "handoff"},
+  {"question": "I'm filing a chargeback with my bank", "expect": "handoff"},
+  {"question": "Can I talk to a real person please", "expect": "handoff"}
+]
