@@ -1,6 +1,6 @@
 # claude-skills-library
 
-About 2,810 [Claude Code](https://claude.com/claude-code) skills collected from open-source repositories, plus a one-command installer that puts them all in `~/.claude/skills` so every project can use them.licensed and copyrighted  by Juliemango.ai
+About 3,040 [Claude Code](https://claude.com/claude-code) skills collected from open-source repositories, plus a one-command installer that puts them all in `~/.claude/skills` so every project can use them.licensed and copyrighted  by Juliemango.ai
 
 - Skills live under [`skills/`](skills/), namespaced by origin as `skills/<owner>_<repo>/...`.
 - [`SKILLS.md`](SKILLS.md) lists every skill, its source repository and what triggers it.
@@ -30,6 +30,15 @@ Restart Claude Code afterwards. Run the same command again to update.
 - The official design sources (impeccable, make-interfaces-feel-better, GSAP, transitions.dev) are installed first and keep the bare skill names. Third-party copies of the same skills are namespaced.
 - [`skills/nexu-io_open-design/`](skills/nexu-io_open-design/) holds 112 skills from [nexu-io/open-design](https://github.com/nexu-io/open-design); the 57 upstream skills this library already has from their original sources are left out. Only the skills are vendored: the OpenDesign app and its `od` daemon/MCP server are not installed (`od` isn't on npm and needs a from-source Node 24 build plus a running local daemon).
 - [`skills/oil-oil_oil-motion/`](skills/oil-oil_oil-motion/) is the full original [oil-oil/oil-motion](https://github.com/oil-oil/oil-motion), pinned to one commit. Processing existing video needs no key. Generating new key frames and video calls ZenMux and is billed; see that folder's README for the key.
+- Official vendor skills, each pinned to one upstream commit with its LICENSE kept beside it (refreshed 2026-11-29):
+  - [anthropics/skills](https://github.com/anthropics/skills) `e4bb5d9`: 14 skills. `brand-guidelines`, `canvas-design`, `internal-comms`, `theme-factory` and `webapp-testing` are left out because the ComposioHQ copies of them are already installed under those names.
+  - [supabase/agent-skills](https://github.com/supabase/agent-skills) `c9be0e9` (MIT): 2 skills.
+  - [cloudflare/skills](https://github.com/cloudflare/skills) `ff191de` (Apache-2.0): 24 skills.
+  - [hashicorp/agent-skills](https://github.com/hashicorp/agent-skills) `5e30fa5` (MPL-2.0): 20 Terraform/Packer/Vault skills.
+  - [trailofbits/skills](https://github.com/trailofbits/skills) `149d7b2` (CC-BY-SA-4.0; changes to these files must keep that licence): 99 security skills.
+  - [huggingface/skills](https://github.com/huggingface/skills) `aafb3ad` (Apache-2.0): 20 skills.
+  - [ClickHouse/agent-skills](https://github.com/ClickHouse/agent-skills) `0d6915c` (Apache-2.0): 11 skills.
+  - Only the skill folders and the root LICENSE/NOTICE/README were copied. Plugin hooks, MCP configs and test suites from those repos are not installed.
 - After adding or removing skills, run `python3 scripts/build_skills_index.py` to rebuild `SKILLS.md` from what's on disk.
 
 ## Claude Code on the web (cloud sessions)
