@@ -1,6 +1,6 @@
 # Installed Claude Skills
 
-This repository has **2862 Claude skills** installed under the `skills/` directory, collected from 98 source repositories plus 5 uploaded skill packs.
+This repository has **2864 Claude skills** installed under the `skills/` directory, collected from 99 source repositories plus 5 uploaded skill packs.
 
 Each skill is stored under `skills/<owner>_<repo>/...`, preserving its origin path.
 
@@ -113,6 +113,7 @@ Each skill is stored under `skills/<owner>_<repo>/...`, preserving its origin pa
 | 101 | [uploads/consulting-slide-design](https://github.com/uploads/consulting-slide-design) | 18 |
 | 102 | [psabbagh/startup-skill](https://github.com/psabbagh/startup-skill) | 7 |
 | 103 | [oil-oil/oil-motion](https://github.com/oil-oil/oil-motion) | 1 |
+| 104 | [nigelguy007/agent-kit](skills/nigelguy007_agent-kit/) | 2 |
 
 ### Source repositories with no installable skills
 
@@ -131,7 +132,7 @@ Each skill is stored under `skills/<owner>_<repo>/...`, preserving its origin pa
 
 - **Google Drive folders** (3 links in the request) — cloud storage, not git repositories; cannot be installed as Claude skills.
 
-## All installed skills (2862)
+## All installed skills (2864)
 
 | Skill | Source repo | Description | Trigger |
 |-------|-------------|-------------|---------|
@@ -1077,6 +1078,8 @@ Each skill is stored under `skills/<owner>_<repo>/...`, preserving its origin pa
 | `transitions-dev` | Jakubantalik/transitions.dev | Production-ready CSS transitions for web apps. Use when implementing notification badges, dropdowns, modals, panel reveals, page transitions, card resizes, number pop-ins, subtle number changes, text swaps, icon swaps, success checks,… | Use when implementing notification badges, dropdowns, modals, panel reveals, page transitions, card resizes, number pop-ins, subtle number changes, text… |
 | `transitions-polish` | Jakubantalik/transitions.dev | Polish and refine existing motion against the transitions.dev motion-token scale — duration, distance, scale, blur, and easing — plus the rules for WHEN each token applies (open/close asymmetry, hover-in vs hover-out, stagger offsets, and… | Use when the user asks to "polish my transitions", "refine the motion", "tune the timing / easing", "make the animation feel better / less janky", "tighten… |
 | `transitions-ui-generation` | Jakubantalik/transitions.dev | Make any UI, headline or image appear as if an AI agent is generating it. Five variants: ui (the default: a dotted wireframe drawn from the element's own structure, outline, boxes, text lines, icon paths, with guides, corner handles and… | Use when the user asks for a "generation animation", "AI generating the UI", "agent building the component", "build-in animation", "wireframe to UI reveal",… |
+| `competitor-watch` | nigelguy007/agent-kit | Monitor public competitor web pages (pricing, plans, features, homepage) on a schedule, keep dated snapshots, and write a change digest that keeps what actually changed (quoted before and after) separate from what it might mean. Ignores… | Use when the user says "watch my competitors", "did competitor X change their pricing", "competitor monitoring", "weekly competitor report", or wants to track… |
+| `kb-support-agent` | nigelguy007/agent-kit | Answer customer support questions only from a folder of approved documents, cite the document used, and hand off to a human when the answer is missing or the case is sensitive (refund disputes, chargebacks, hacked accounts, legal, safety,… | Use when the user says "answer this customer", "support reply from our docs", "build a support bot", "test our FAQ/knowledge base", or pastes a customer… |
 | `agent-reach` | Panniantong/Agent-Reach | MUST USE when user wants to 调研/research/搜索/search/查/找/look up anything on the internet — e.g. 全网调研 X / 帮我调研一下 X / 查一下 X / 搜搜 X / 看看大家怎么评价 X / X 上有什么讨论 / research this topic。 Also MUST USE when user… | Model-invoked automatically when a request matches the skill's description. |
 | `beautiful-prose` | SHADOWPR0/beautiful_prose | A hard-edged writing style contract for timeless, forceful English prose without modern AI tics. Use when users ask for prose or rewrites that must be clean, exact, concrete, and free of AI cadence, filler, or therapeutic tone. | Use when users ask for prose or rewrites that must be clean, exact, concrete, and free of AI cadence, filler, or therapeutic tone. |
 | `advisor-orchestrator-worker` | Shubhamsaboo/awesome-llm-apps | Use when a task is too large for one model pass, needs parallel research or generation across many subtasks (like researching a dozen competitors at once), or the user asks to orchestrate multiple models, split work across a model team,… | Use when a task is too large for one model pass, needs parallel research or generation across many subtasks (like researching a dozen competitors at once),… |

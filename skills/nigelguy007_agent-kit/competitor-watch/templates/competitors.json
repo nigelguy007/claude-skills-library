@@ -1,0 +1,6 @@
+{
+  "competitors": [
+    {"name": "Competitor A", "pages": ["https://competitor-a.example/pricing", "https://competitor-a.example/"]},
+    {"name": "Competitor B", "pages": ["https://competitor-b.example/pricing"]}
+  ]
+}
