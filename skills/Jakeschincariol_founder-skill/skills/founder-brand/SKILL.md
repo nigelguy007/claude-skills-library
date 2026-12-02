@@ -5,8 +5,10 @@ description: >-
   checks to run before falling in love with a name), writes the voice, a one-line
   promise and a tagline, and briefs the look: colours, type, logo and the first
   things a customer sees, so they match the positioning the marketing director
-  chose. Use when the user says "name my business", "brand this", "logo", "brand
-  identity", "what should it look like", "tagline", or "brand voice".
+  chose. Use when the user runs /founder-brand, asks for the founder pack's
+  brand step by name, or is continuing a founder pack run (a founder/ folder
+  exists or another founder skill hands off here). Not for general naming, logo,
+  tagline or brand voice requests outside the founder pack.
 argument-hint: "[name ideas, if any]"
 ---
 

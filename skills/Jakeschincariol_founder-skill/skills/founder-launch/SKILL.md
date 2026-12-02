@@ -5,8 +5,10 @@ description: >-
   test first (a waitlist, a pre-sale or a pop-up with a real price, so real buyers
   confirm what the simulated panel said), then the countdown to opening day with
   owners and deadlines, the launch-day run sheet, and the first 30 days of what to
-  measure and what to change. Use when the user says "how do I launch", "launch
-  plan", "when can I open", "launch checklist", "go live", or "soft open".
+  measure and what to change. Use when the user runs /founder-launch, asks for
+  the founder pack's launch step by name, or is continuing a founder pack run (a
+  founder/ folder exists or another founder skill hands off here). Not for
+  general launch plans, checklists or go-live requests outside the founder pack.
 argument-hint: "[target launch date]"
 ---
 

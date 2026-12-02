@@ -6,9 +6,10 @@ description: >-
   sources only, and records what each sells, at what price, how they position
   themselves and what their customers complain about in public reviews, every fact
   with a link. Ends with a positioning map and the gap the new business can own.
-  Use when the user says "who are my competitors", "is this market crowded", "what
-  else is out there", "competitor analysis", "find the gap", or "who am I up
-  against".
+  Use when the user runs /founder-competitors, asks for the founder pack's
+  competitor step by name, or is continuing a founder pack run (a founder/
+  folder exists or another founder skill hands off here). Not for general
+  competitor analysis or market research requests outside the founder pack.
 argument-hint: "[city or market]"
 ---
 

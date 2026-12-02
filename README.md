@@ -40,6 +40,7 @@ Restart Claude Code afterwards. Run the same command again to update.
 - The official design sources (impeccable, make-interfaces-feel-better, GSAP, transitions.dev) are installed first and keep the bare skill names. Third-party copies of the same skills are namespaced.
 - [`skills/nexu-io_open-design/`](skills/nexu-io_open-design/) holds 112 skills from [nexu-io/open-design](https://github.com/nexu-io/open-design); the 57 upstream skills this library already has from their original sources are left out. Only the skills are vendored: the OpenDesign app and its `od` daemon/MCP server are not installed (`od` isn't on npm and needs a from-source Node 24 build plus a running local daemon).
 - [`skills/oil-oil_oil-motion/`](skills/oil-oil_oil-motion/) is the full original [oil-oil/oil-motion](https://github.com/oil-oil/oil-motion), pinned to one commit. Processing existing video needs no key. Generating new key frames and video calls ZenMux and is billed; see that folder's README for the key.
+- [`skills/Jakeschincariol_founder-skill/`](skills/Jakeschincariol_founder-skill/) is [Jakeschincariol/founder-skill](https://github.com/Jakeschincariol/founder-skill) pinned to one commit, with one change: the "Use when" sentence of each description is narrowed to the founder pack, so its eleven skills don't answer general pricing, competitor, marketing or branding requests that other skills here already cover. Start a run with `/founder-board`.
 - Official vendor skills, each pinned to one upstream commit with its LICENSE kept beside it (refreshed 2026-11-29):
   - [anthropics/skills](https://github.com/anthropics/skills) `e4bb5d9`: 14 skills. `brand-guidelines`, `canvas-design`, `internal-comms`, `theme-factory` and `webapp-testing` are left out because the ComposioHQ copies of them are already installed under those names.
   - [supabase/agent-skills](https://github.com/supabase/agent-skills) `c9be0e9` (MIT): 2 skills.
@@ -49,7 +50,7 @@ Restart Claude Code afterwards. Run the same command again to update.
   - [huggingface/skills](https://github.com/huggingface/skills) `aafb3ad` (Apache-2.0): 20 skills.
   - [ClickHouse/agent-skills](https://github.com/ClickHouse/agent-skills) `0d6915c` (Apache-2.0): 11 skills.
   - Only the skill folders and the root LICENSE/NOTICE/README were copied. Plugin hooks, MCP configs and test suites from those repos are not installed.
-- After adding or removing skills, run `python3 scripts/build_skills_index.py` to rebuild `SKILLS.md` from what's on disk.
+- After adding or removing skills, run `python3 scripts/build_skills_index.py` to rebuild `SKILLS.md` from what's on disk. It works in a fresh checkout too: rows for sources in `external_sources.json` are kept as written while those sources aren't fetched. Its tests run with `python3 -m unittest discover -s tests`.
 
 ## Claude Code on the web (cloud sessions)
 

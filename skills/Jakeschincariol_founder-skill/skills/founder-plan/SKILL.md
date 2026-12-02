@@ -6,9 +6,11 @@ description: >-
   numbers, marketing, brand, operations and the launch plan) into one business
   plan with a verdict at the top that is computed from the numbers, never written
   by hand: Profitable, Not yet (with the failing numbers) or Incomplete. Adds an
-  executive summary and a one-page version for a partner, lender or investor. Use
-  when the user says "write my business plan", "put it all together", "is it
-  profitable", "give me the plan", or at the end of the founder pack.
+  executive summary and a one-page version for a partner, lender or investor.
+  Use when the user runs /founder-plan, asks for the founder pack's business
+  plan by name, or is finishing a founder pack run (a founder/ folder exists or
+  another founder skill hands off here). Not for general business plan requests
+  outside the founder pack.
 argument-hint: "[--min-buy-rate 0.25]"
 ---
 

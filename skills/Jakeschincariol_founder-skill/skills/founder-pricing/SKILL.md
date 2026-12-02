@@ -6,8 +6,10 @@ description: >-
   bargain, getting expensive, too expensive), sets it against what competitors
   really charge and against the CFO's margin, and recommends a price, a price
   ladder (good / better / best) and an opening offer to test. Use when the user
-  says "how much should I charge", "price this", "is $X too expensive", "pricing
-  strategy", "what price", or after the consumer panel.
+  runs /founder-pricing, asks for the founder pack's pricing step by name, or is
+  continuing a founder pack run (a founder/ folder exists or another founder
+  skill hands off here, such as after the consumer panel). Not for general
+  pricing strategy or price-setting requests outside the founder pack.
 argument-hint: "[current price]"
 ---
 

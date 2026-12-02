@@ -6,9 +6,11 @@ description: >-
   deliver and valuable to the buyer, and stacks it with honest bonuses, a guarantee
   the CFO can afford, real urgency and a clear name. Scores it on the value
   equation (outcome, likelihood, time, effort) and re-tests it on a quick buyer
-  panel. Use when the user says "make my offer better", "why won't people buy",
-  "what should I include", "guarantee", "bonuses", "grand slam offer", or after the
-  panel shows people passing.
+  panel. Use when the user runs /founder-offer, asks for the founder pack's
+  offer step by name, or is continuing a founder pack run (a founder/ folder
+  exists or another founder skill hands off here, such as after the consumer
+  panel shows buyers passing). Not for general offer, guarantee or bonus
+  requests outside the founder pack.
 argument-hint: "[what you sell]"
 ---
 

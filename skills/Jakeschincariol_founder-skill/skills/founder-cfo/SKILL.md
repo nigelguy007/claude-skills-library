@@ -6,9 +6,11 @@ description: >-
   volume, the break-even point in units a day, year 1 month by month, the cash
   needed before it pays for itself, how long the startup spend takes to earn back,
   and what happens if the price drops, sales come in low or costs rise. Every
-  number traces to an input the user can check. Use when the user says "find the
-  profit margins", "do the numbers", "is this profitable", "break-even", "unit
-  economics", "how much do I need to start", or "run the CFO".
+  number traces to an input the user can check. Use when the user runs
+  /founder-cfo, says "run the CFO", asks for the founder pack's numbers step by
+  name, or is continuing a founder pack run (a founder/ folder exists or another
+  founder skill hands off here). Not for general unit economics, break-even or
+  financial modelling requests outside the founder pack.
 argument-hint: "[path to numbers.json]"
 ---
 

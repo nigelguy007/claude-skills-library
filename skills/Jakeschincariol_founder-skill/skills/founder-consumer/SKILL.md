@@ -6,9 +6,12 @@ description: >-
   age, buying behaviour and objection, shows every one the same pitch, and runs
   the business through 100 buyer scenarios to see who buys, who doesn't, and why.
   Tallies the answers into buy rates by segment, the reasons people pass in their
-  own words, what would flip a no, and price answers for founder-pricing. Use when
-  the user says "would people buy this", "test it on customers", "run the
-  consumer panel", "simulate buyers", "who is my customer", or "validate demand".
+  own words, what would flip a no, and price answers for founder-pricing. Use
+  when the user runs /founder-consumer, says "run the consumer panel", asks for
+  the founder pack's buyer test by name, or is continuing a founder pack run (a
+  founder/ folder exists or another founder skill hands off here). Not for
+  general customer research or demand validation requests outside the founder
+  pack.
 argument-hint: "[--n 100 | --quick] [--seed S]"
 ---
 

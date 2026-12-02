@@ -6,9 +6,10 @@ description: >-
   lens (from Alex Hormozi's $100M Offers), the Monopoly lens (from Peter Thiel's
   Zero to One) and the Product lens (from Walter Isaacson's biography of Steve
   Jobs). Each member scores the idea, names the risks that would kill it and votes
-  fund, fund with conditions, or pass. Use when the user says "test my business
-  idea", "would this work", "pressure-test this", "what would a board say", "is
-  this a good business", or starts the founder pack on a new idea.
+  fund, fund with conditions, or pass. Use when the user runs /founder-board,
+  asks for the founder board or the founder pack on a business idea by name, or
+  is starting a founder pack run. Not for general idea feedback or
+  pressure-testing outside the founder pack.
 argument-hint: "<the business idea, or leave blank to use the conversation>"
 ---
 

@@ -1,0 +1,7 @@
+{
+  "source_url": "https://github.com/Jakeschincariol/founder-skill",
+  "source_commit": "fd9385b0cfe1b96bebce3898fbd506d73eff5a9d",
+  "vendored_at": "2026-12-02T00:00:00Z",
+  "security_scan": "clean (0 HIGH, 0 INFO) via scripts/scan_skill_source.py",
+  "notes": "MIT. One change from upstream: the closing \"Use when\" sentence of each SKILL.md description is narrowed to the founder pack (its slash command, the pack asked for by name, or a founder/ run in progress). The upstream sentences trigger on generic phrases such as \"pricing strategy\", \"competitor analysis\" and \"marketing plan\" that other skills in this library already claim. Everything else is unmodified. Re-apply the narrowed sentences when refreshing from upstream."
+}

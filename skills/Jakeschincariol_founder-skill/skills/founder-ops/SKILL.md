@@ -5,9 +5,11 @@ description: >-
   suppliers and what they cost, who works when, the step-by-step routines for
   opening, serving or shipping and closing, the tools to run it, the licences and
   permits to check, and a risk register with what to do when each thing goes
-  wrong. Feeds real costs back to the CFO. Use when the user says "how do I run
-  this", "operations", "suppliers", "staffing", "SOPs", "what do I need to open",
-  "permits", or "day one".
+  wrong. Feeds real costs back to the CFO. Use when the user runs /founder-ops,
+  asks for the founder pack's operations step by name, or is continuing a
+  founder pack run (a founder/ folder exists or another founder skill hands off
+  here). Not for general operations, supplier, staffing, SOP or permit requests
+  outside the founder pack.
 argument-hint: "[city or country]"
 ---
 
