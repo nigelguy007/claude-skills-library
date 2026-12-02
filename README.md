@@ -73,6 +73,8 @@ It also runs [`scripts/setup_agent_reach.sh`](scripts/setup_agent_reach.sh), whi
 
 It also runs [`scripts/setup_openworker.sh`](scripts/setup_openworker.sh), which installs the [OpenWorker](https://github.com/andrewyng/openworker) headless CLI v0.3.4 from GitHub (`uv tool install git+https://github.com/andrewyng/openworker@v0.3.4`). The PyPI package named `openworker` is not this project's release and is not used. It installs the `openworker` command only: it does not enroll the machine, store a model key or start a server. Set `SKIP_OPENWORKER=1` to opt out or `OPENWORKER_VERSION` to pin another tag.
 
+It also runs [`scripts/setup_coverage.sh`](scripts/setup_coverage.sh), which pip-installs [coverage](https://github.com/coveragepy/coveragepy) 7.18.0 and [pytest-cov](https://github.com/pytest-dev/pytest-cov) 7.1.0 into the default `python3`, so `python3 -m coverage` and `pytest --cov=...` work in every session. It doesn't reach a project's own virtualenv: tests that run inside one need both packages in that environment. The pinned coverage needs Python 3.11 or newer; on an older or system-managed `python3` pip refuses, and the script warns and carries on (it never passes `--break-system-packages`). Set `SKIP_COVERAGE=1` to opt out, or `COVERAGE_VERSION` / `PYTEST_COV_VERSION` to pin other versions.
+
 ## Subagents
 
 [`agents/`](agents/) holds Claude Code subagents, namespaced the same way as `agents/<owner>_<repo>/<division>/<agent>.md`. Currently that's the 282 agents from [msitarzewski/agency-agents](https://github.com/msitarzewski/agency-agents) (MIT), in 18 divisions: engineering, design, marketing, sales, testing and so on.
