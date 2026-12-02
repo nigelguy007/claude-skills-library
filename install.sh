@@ -42,4 +42,20 @@ if [ "${1:-}" = "--agents" ]; then
   exec python3 "${SCRIPT_DIR}/install_global_agents.py" "$@"
 fi
 
-exec python3 "${SCRIPT_DIR}/install_global_skills.py" "$@"
+python3 "${SCRIPT_DIR}/install_global_skills.py" "$@"
+
+# newskills2026: remade JulieMango skills, installed last so they win on name collisions.
+# Non-fatal; set SKIP_NEWSKILLS=1 to opt out.
+if [ "${SKIP_NEWSKILLS:-0}" != "1" ]; then
+  NS_SRC="${HOME}/newskills2026-src"
+  if [ -d "$NS_SRC/.git" ]; then
+    git -C "$NS_SRC" pull --ff-only -q || true
+  else
+    git clone --depth 1 https://github.com/nigelguy007/newskills2026 "$NS_SRC" || true
+  fi
+  if [ -f "$NS_SRC/install.sh" ]; then
+    bash "$NS_SRC/install.sh" || echo "newskills2026 install failed (non-fatal)"
+  else
+    echo "newskills2026 not available (non-fatal)"
+  fi
+fi
