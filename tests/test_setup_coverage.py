@@ -6,7 +6,6 @@ versions the test says are installed.
 
     python3 -m unittest discover -s tests
 """
-import re
 import shutil
 import stat
 import subprocess
@@ -25,6 +24,16 @@ FAKE_PYTHON3 = """#!{bash}
 state="$FAKE_STATE"
 if [ "$1" = "-c" ]; then
   shift 2
+  if [ $# -eq 0 ]; then
+    version="3.13"
+    if [ -f "$state/python-version" ]; then
+      version=""
+      read -r version < "$state/python-version"
+    fi
+    [ -f "$state/python-is-chatty" ] && echo "a notice python3 printed first"
+    echo "$version"
+    exit 0
+  fi
   out=""
   for dist in "$@"; do
     [ -f "$state/version-$dist" ] || exit 1
@@ -75,12 +84,9 @@ exec "{python}" "$@"
 """
 
 
-def default_pin(name: str) -> str:
-    """The version the script pins by default, read from `NAME="${NAME:-x.y.z}"`."""
-    found = re.search(r"\$\{%s:-([0-9][0-9A-Za-z.]*)\}" % name, SCRIPT.read_text())
-    if not found:
-        raise AssertionError("no default for %s in %s" % (name, SCRIPT.name))
-    return found.group(1)
+# The newest coverage that supports each Python (from PyPI), and the pytest-cov that fits them all.
+COVERAGE_FOR = {"3.9": "7.10.7", "3.10": "7.16.2", "3.11": "7.18.0", "3.13": "7.18.0", "3.14": "7.18.0", "4.0": "7.18.0"}
+PYTEST_COV = "7.1.0"
 
 
 class SetupCoverage(unittest.TestCase):
@@ -93,8 +99,8 @@ class SetupCoverage(unittest.TestCase):
         fake = self.bin / "python3"
         fake.write_text(FAKE_PYTHON3.format(bash=BASH))
         fake.chmod(fake.stat().st_mode | stat.S_IXUSR)
-        self.coverage = default_pin("COVERAGE_VERSION")
-        self.pytest_cov = default_pin("PYTEST_COV_VERSION")
+        self.coverage = COVERAGE_FOR["3.13"]
+        self.pytest_cov = PYTEST_COV
 
     def tearDown(self) -> None:
         shutil.rmtree(self.tmp)
@@ -235,6 +241,62 @@ class SetupCoverage(unittest.TestCase):
         self.assertEqual(result.stderr, "")
         skipped = "already installed" in result.stdout
         self.assertNotEqual(skipped, len(self.pip_calls()) == 1, result.stdout)
+
+    def python_is(self, version: str) -> None:
+        (self.state / "python-version").write_text(version + "\n" if version else "")
+
+    def test_each_python_gets_the_newest_coverage_that_supports_it(self) -> None:
+        for python, coverage in COVERAGE_FOR.items():
+            with self.subTest(python=python):
+                for leftover in self.state.iterdir():
+                    leftover.unlink()
+                self.python_is(python)
+
+                result = self.run_script()
+
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(len(self.pip_calls()), 1)
+                self.assertIn("coverage==" + coverage, self.pip_calls()[0].split())
+                self.assertIn("pytest-cov==" + PYTEST_COV, self.pip_calls()[0].split())
+
+    def test_a_notice_printed_before_the_version_does_not_change_the_pin(self) -> None:
+        self.python_is("3.9")
+        (self.state / "python-is-chatty").write_text("")
+
+        result = self.run_script()
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("coverage==" + COVERAGE_FOR["3.9"], self.pip_calls()[0].split())
+
+    def test_a_python_older_than_3_9_is_skipped_without_calling_pip(self) -> None:
+        for python in ("3.8", "3.6", "2.7"):
+            with self.subTest(python=python):
+                self.python_is(python)
+
+                result = self.run_script()
+
+                self.assertEqual(result.returncode, 0)
+                self.assertEqual(self.pip_calls(), [])
+                self.assertIn("3.9 or newer", result.stderr)
+                self.assertIn(python, result.stderr)
+
+    def test_explicit_pins_are_honoured_on_an_old_python(self) -> None:
+        self.python_is("3.8")
+
+        result = self.run_script(env={"COVERAGE_VERSION": "7.6.1", "PYTEST_COV_VERSION": "5.0.0"})
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("coverage==7.6.1", self.pip_calls()[0].split())
+        self.assertIn("pytest-cov==5.0.0", self.pip_calls()[0].split())
+
+    def test_a_python3_that_cannot_report_its_version_is_skipped(self) -> None:
+        self.python_is("")
+
+        result = self.run_script()
+
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(self.pip_calls(), [])
+        self.assertIn("did not report its version", result.stderr)
 
     def test_a_machine_without_python3_warns_and_exits_zero(self) -> None:
         empty = self.tmp / "empty"
