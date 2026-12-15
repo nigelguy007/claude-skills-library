@@ -1,6 +1,6 @@
 # Installed Claude Skills
 
-This repository has **3054 Claude skills** installed under the `skills/` directory, collected from 107 source repositories plus 5 uploaded skill packs.
+This repository has **3011 Claude skills** installed under the `skills/` directory, collected from 106 source repositories plus 5 uploaded skill packs.
 
 Each skill is stored under `skills/<owner>_<repo>/...`, preserving its origin path.
 
@@ -18,110 +18,109 @@ Each skill is stored under `skills/<owner>_<repo>/...`, preserving its origin pa
 | 6 | [phuryn/pm-skills](https://github.com/phuryn/pm-skills) | 65 |
 | 7 | [garrytan/gstack](https://github.com/garrytan/gstack) | 59 |
 | 8 | [bitwize-music-studio/claude-ai-music-skills](https://github.com/bitwize-music-studio/claude-ai-music-skills) | 54 |
-| 9 | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | 43 |
-| 10 | [wondelai/skills](https://github.com/wondelai/skills) | 42 |
-| 11 | [Yeachan-Heo/oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode) | 39 |
-| 12 | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | 31 |
-| 13 | [beshuaxian/higgsfield-seedance2-jineng](https://github.com/beshuaxian/higgsfield-seedance2-jineng) | 15 |
-| 14 | [freshtechbro/claudedesignskills](https://github.com/freshtechbro/claudedesignskills) | 22 |
-| 15 | [charlie947/social-media-skills](https://github.com/charlie947/social-media-skills) | 17 |
-| 16 | [antfu/skills](https://github.com/antfu/skills) | 17 |
-| 17 | [obra/superpowers](https://github.com/obra/superpowers) | 14 |
-| 18 | [digitalsamba/claude-code-video-toolkit](https://github.com/digitalsamba/claude-code-video-toolkit) | 12 |
-| 19 | [anthropics/skills](https://github.com/anthropics/skills) | 14 |
-| 20 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 7 |
-| 21 | [yamadashy/repomix](https://github.com/yamadashy/repomix) | 6 |
-| 22 | [uditgoenka/autoresearch](https://github.com/uditgoenka/autoresearch) | 4 |
-| 23 | [jamesckemp/claude-plugins](https://github.com/jamesckemp/claude-plugins) | 2 |
-| 24 | [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills) | 4 |
-| 25 | [cookiy-ai/user-research-skill](https://github.com/cookiy-ai/user-research-skill) | 1 |
-| 26 | [dkorobtsov/pitch-deck](https://github.com/dkorobtsov/pitch-deck) | 2 |
-| 27 | [muthuishere/hand-drawn-diagrams](https://github.com/muthuishere/hand-drawn-diagrams) | 1 |
-| 28 | [JCodesMore/ai-website-cloner-template](https://github.com/JCodesMore/ai-website-cloner-template) | 1 |
-| 29 | [nidhinjs/prompt-master](https://github.com/nidhinjs/prompt-master) | 1 |
-| 30 | [SHADOWPR0/beautiful_prose](https://github.com/SHADOWPR0/beautiful_prose) | 1 |
-| 31 | [scarletkc/vexor](https://github.com/scarletkc/vexor) | 1 |
-| 32 | [Xquik-dev/tweetclaw](https://github.com/Xquik-dev/tweetclaw) | 1 |
-| 33 | [1jehuang/jcode](https://github.com/1jehuang/jcode) | 1 |
-| 34 | [blader/humanizer](https://github.com/blader/humanizer) | 1 |
-| 35 | [199-biotechnologies/claude-deep-research-skill](https://github.com/199-biotechnologies/claude-deep-research-skill) | 1 |
-| 36 | [bradautomates/claude-video](https://github.com/bradautomates/claude-video) | 1 |
-| 37 | [CosmoBlk/email-marketing-bible](https://github.com/CosmoBlk/email-marketing-bible) | 1 |
-| 38 | [yfe404/web-scraper](https://github.com/yfe404/web-scraper) | 1 |
-| 39 | [meodai/skill.color-expert](https://github.com/meodai/skill.color-expert) | 1 |
-| 40 | [wshuyi/x-article-publisher-skill](https://github.com/wshuyi/x-article-publisher-skill) | 1 |
-| 41 | [joeseesun/anything-to-notebooklm](https://github.com/joeseesun/anything-to-notebooklm) | 1 |
-| 42 | [Dubibubii/usage-limit-reducer](https://github.com/Dubibubii/usage-limit-reducer) | 1 |
-| 43 | [yusufkaraaslan/Skill_Seekers](https://github.com/yusufkaraaslan/Skill_Seekers) | 1 |
-| 44 | [teng-lin/notebooklm-py](https://github.com/teng-lin/notebooklm-py) | 1 |
-| 45 | [oso95/scroll-world](https://github.com/oso95/scroll-world) | 1 |
-| 46 | [sergebulaev/linkedin-skills](https://github.com/sergebulaev/linkedin-skills) | 12 |
-| 47 | [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) | 7 |
-| 48 | [rampstackco/claude-skills](https://github.com/rampstackco/claude-skills) | 103 |
-| 49 | [mattpocock/skills](https://github.com/mattpocock/skills) | 37 |
-| 50 | [D4Vinci/Scrapling](https://github.com/D4Vinci/Scrapling) | 1 |
-| 51 | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) | 1 |
-| 52 | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | 1 |
-| 53 | [usestrix/strix](https://github.com/usestrix/strix) | 9 |
-| 54 | [AminForou/mcp-gsc](https://github.com/AminForou/mcp-gsc) | 4 |
-| 55 | [Auriti-Labs/geo-optimizer-skill](https://github.com/Auriti-Labs/geo-optimizer-skill) | 1 |
-| 56 | [every-app/open-seo](https://github.com/every-app/open-seo) | 10 |
-| 57 | [mnfst/awesome-free-llm-apis](https://github.com/mnfst/awesome-free-llm-apis) | 1 |
-| 58 | [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | 8 |
-| 59 | [firecrawl/anydoc](https://github.com/firecrawl/anydoc) | 1 |
-| 60 | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | 25 |
-| 61 | Oria strategy skills (uploaded zip) (`skills/oria_strategy-skills`) | 10 |
-| 62 | 21 strategy skills (uploaded zip) (`skills/uploads_21-strategy-skills`) | 21 |
-| 63 | Strategy engagement skills for consultants (uploaded zip) (`skills/uploads_strategy-engagement-skills`) | 5 |
-| 64 | Fundraising Intelligence (uploaded zip) (`skills/uploads_fundraising-intelligence`) | 21 |
-| 65 | media-gen v3 (uploaded zip) (`skills/uploads_media-gen`) | 1 |
-| 66 | [Shubhamsaboo/awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) | 7 |
-| 67 | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | 6 |
-| 68 | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | 1 |
-| 69 | [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | 1 |
-| 70 | [bergside/awesome-design-skills](https://github.com/bergside/awesome-design-skills) | 67 |
-| 71 | [dreamid27/frontend-slides](https://github.com/dreamid27/frontend-slides) | 1 |
-| 72 | [emilkowalski/skills](https://github.com/emilkowalski/skills) | 8 |
-| 73 | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | 19 |
-| 74 | [kaisersong/slide-creator](https://github.com/kaisersong/slide-creator) | 1 |
-| 75 | [lackeyjb/playwright-skill](https://github.com/lackeyjb/playwright-skill) | 1 |
-| 76 | [leonxlnx/taste-skill](https://github.com/leonxlnx/taste-skill) | 13 |
-| 77 | [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) | 1 |
-| 78 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | 1 |
-| 79 | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | 1 |
-| 80 | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | 9 |
-| 81 | [vercel-labs/skills](https://github.com/vercel-labs/skills) | 1 |
-| 82 | [ybouane/liquidglass](https://github.com/ybouane/liquidglass) | 1 |
-| 83 | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | 8 |
-| 84 | [jakubkrehel/make-interfaces-feel-better](https://github.com/jakubkrehel/make-interfaces-feel-better) | 1 |
-| 85 | [Jakeschincariol/replica-skill](https://github.com/Jakeschincariol/replica-skill) | 11 |
-| 86 | [nigelguy007/selfhost-client-stack](https://github.com/nigelguy007/selfhost-client-stack) | 7 |
-| 87 | [referodesign/refero_skill](https://github.com/referodesign/refero_skill) | 1 |
-| 88 | [nigelguy007/book-studio](https://github.com/nigelguy007/book-studio) | 2 |
-| 89 | [Jakeschincariol/linkedin-agent-skill](https://github.com/Jakeschincariol/linkedin-agent-skill) | 11 |
-| 90 | [latent-spaces/brag](https://github.com/latent-spaces/brag) | 2 |
-| 91 | [goodnight000/api-anything](https://github.com/goodnight000/api-anything) | 1 |
-| 92 | [heydamir/unslop](https://github.com/heydamir/unslop) | 1 |
-| 93 | [mohamedishagg/watch-skill](https://github.com/mohamedishagg/watch-skill) | 1 |
-| 94 | [nutlope/hallmark](https://github.com/nutlope/hallmark) | 1 |
-| 95 | [nigelguy007/instagramskills](https://github.com/nigelguy007/instagramskills) | 13 |
-| 96 | [nigelguy007/reverseengineeranything](https://github.com/nigelguy007/reverseengineeranything) | 2 |
-| 97 | [andrewyng/openworker](https://github.com/andrewyng/openworker) | 1 |
-| 98 | [Jakubantalik/transitions.dev](https://github.com/Jakubantalik/transitions.dev) | 3 |
-| 99 | [nexu-io/open-design](https://github.com/nexu-io/open-design) | 112 |
-| 100 | [uploads/boardroom-strategy-decks](https://github.com/uploads/boardroom-strategy-decks) | 25 |
-| 101 | [uploads/consulting-slide-design](https://github.com/uploads/consulting-slide-design) | 18 |
-| 102 | [psabbagh/startup-skill](https://github.com/psabbagh/startup-skill) | 7 |
-| 103 | [oil-oil/oil-motion](https://github.com/oil-oil/oil-motion) | 1 |
-| 104 | [ClickHouse/agent-skills](https://github.com/ClickHouse/agent-skills) | 11 |
-| 105 | [cloudflare/skills](https://github.com/cloudflare/skills) | 24 |
-| 106 | [hashicorp/agent-skills](https://github.com/hashicorp/agent-skills) | 20 |
-| 107 | [huggingface/skills](https://github.com/huggingface/skills) | 20 |
-| 108 | [supabase/agent-skills](https://github.com/supabase/agent-skills) | 2 |
-| 109 | [trailofbits/skills](https://github.com/trailofbits/skills) | 99 |
-| 110 | [nigelguy007/ops](https://github.com/nigelguy007/ops) | 1 |
-| 111 | [nigelguy007/agent-kit](skills/nigelguy007_agent-kit/) | 2 |
-| 112 | [Jakeschincariol/founder-skill](https://github.com/Jakeschincariol/founder-skill) | 11 |
+| 9 | [wondelai/skills](https://github.com/wondelai/skills) | 42 |
+| 10 | [Yeachan-Heo/oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode) | 39 |
+| 11 | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | 31 |
+| 12 | [beshuaxian/higgsfield-seedance2-jineng](https://github.com/beshuaxian/higgsfield-seedance2-jineng) | 15 |
+| 13 | [freshtechbro/claudedesignskills](https://github.com/freshtechbro/claudedesignskills) | 22 |
+| 14 | [charlie947/social-media-skills](https://github.com/charlie947/social-media-skills) | 17 |
+| 15 | [antfu/skills](https://github.com/antfu/skills) | 17 |
+| 16 | [obra/superpowers](https://github.com/obra/superpowers) | 14 |
+| 17 | [digitalsamba/claude-code-video-toolkit](https://github.com/digitalsamba/claude-code-video-toolkit) | 12 |
+| 18 | [anthropics/skills](https://github.com/anthropics/skills) | 14 |
+| 19 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 7 |
+| 20 | [yamadashy/repomix](https://github.com/yamadashy/repomix) | 6 |
+| 21 | [uditgoenka/autoresearch](https://github.com/uditgoenka/autoresearch) | 4 |
+| 22 | [jamesckemp/claude-plugins](https://github.com/jamesckemp/claude-plugins) | 2 |
+| 23 | [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills) | 4 |
+| 24 | [cookiy-ai/user-research-skill](https://github.com/cookiy-ai/user-research-skill) | 1 |
+| 25 | [dkorobtsov/pitch-deck](https://github.com/dkorobtsov/pitch-deck) | 2 |
+| 26 | [muthuishere/hand-drawn-diagrams](https://github.com/muthuishere/hand-drawn-diagrams) | 1 |
+| 27 | [JCodesMore/ai-website-cloner-template](https://github.com/JCodesMore/ai-website-cloner-template) | 1 |
+| 28 | [nidhinjs/prompt-master](https://github.com/nidhinjs/prompt-master) | 1 |
+| 29 | [SHADOWPR0/beautiful_prose](https://github.com/SHADOWPR0/beautiful_prose) | 1 |
+| 30 | [scarletkc/vexor](https://github.com/scarletkc/vexor) | 1 |
+| 31 | [Xquik-dev/tweetclaw](https://github.com/Xquik-dev/tweetclaw) | 1 |
+| 32 | [1jehuang/jcode](https://github.com/1jehuang/jcode) | 1 |
+| 33 | [blader/humanizer](https://github.com/blader/humanizer) | 1 |
+| 34 | [199-biotechnologies/claude-deep-research-skill](https://github.com/199-biotechnologies/claude-deep-research-skill) | 1 |
+| 35 | [bradautomates/claude-video](https://github.com/bradautomates/claude-video) | 1 |
+| 36 | [CosmoBlk/email-marketing-bible](https://github.com/CosmoBlk/email-marketing-bible) | 1 |
+| 37 | [yfe404/web-scraper](https://github.com/yfe404/web-scraper) | 1 |
+| 38 | [meodai/skill.color-expert](https://github.com/meodai/skill.color-expert) | 1 |
+| 39 | [wshuyi/x-article-publisher-skill](https://github.com/wshuyi/x-article-publisher-skill) | 1 |
+| 40 | [joeseesun/anything-to-notebooklm](https://github.com/joeseesun/anything-to-notebooklm) | 1 |
+| 41 | [Dubibubii/usage-limit-reducer](https://github.com/Dubibubii/usage-limit-reducer) | 1 |
+| 42 | [yusufkaraaslan/Skill_Seekers](https://github.com/yusufkaraaslan/Skill_Seekers) | 1 |
+| 43 | [teng-lin/notebooklm-py](https://github.com/teng-lin/notebooklm-py) | 1 |
+| 44 | [oso95/scroll-world](https://github.com/oso95/scroll-world) | 1 |
+| 45 | [sergebulaev/linkedin-skills](https://github.com/sergebulaev/linkedin-skills) | 12 |
+| 46 | [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) | 7 |
+| 47 | [rampstackco/claude-skills](https://github.com/rampstackco/claude-skills) | 103 |
+| 48 | [mattpocock/skills](https://github.com/mattpocock/skills) | 37 |
+| 49 | [D4Vinci/Scrapling](https://github.com/D4Vinci/Scrapling) | 1 |
+| 50 | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) | 1 |
+| 51 | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | 1 |
+| 52 | [usestrix/strix](https://github.com/usestrix/strix) | 9 |
+| 53 | [AminForou/mcp-gsc](https://github.com/AminForou/mcp-gsc) | 4 |
+| 54 | [Auriti-Labs/geo-optimizer-skill](https://github.com/Auriti-Labs/geo-optimizer-skill) | 1 |
+| 55 | [every-app/open-seo](https://github.com/every-app/open-seo) | 10 |
+| 56 | [mnfst/awesome-free-llm-apis](https://github.com/mnfst/awesome-free-llm-apis) | 1 |
+| 57 | [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | 8 |
+| 58 | [firecrawl/anydoc](https://github.com/firecrawl/anydoc) | 1 |
+| 59 | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | 25 |
+| 60 | Oria strategy skills (uploaded zip) (`skills/oria_strategy-skills`) | 10 |
+| 61 | 21 strategy skills (uploaded zip) (`skills/uploads_21-strategy-skills`) | 21 |
+| 62 | Strategy engagement skills for consultants (uploaded zip) (`skills/uploads_strategy-engagement-skills`) | 5 |
+| 63 | Fundraising Intelligence (uploaded zip) (`skills/uploads_fundraising-intelligence`) | 21 |
+| 64 | media-gen v3 (uploaded zip) (`skills/uploads_media-gen`) | 1 |
+| 65 | [Shubhamsaboo/awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) | 7 |
+| 66 | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | 6 |
+| 67 | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | 1 |
+| 68 | [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | 1 |
+| 69 | [bergside/awesome-design-skills](https://github.com/bergside/awesome-design-skills) | 67 |
+| 70 | [dreamid27/frontend-slides](https://github.com/dreamid27/frontend-slides) | 1 |
+| 71 | [emilkowalski/skills](https://github.com/emilkowalski/skills) | 8 |
+| 72 | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | 19 |
+| 73 | [kaisersong/slide-creator](https://github.com/kaisersong/slide-creator) | 1 |
+| 74 | [lackeyjb/playwright-skill](https://github.com/lackeyjb/playwright-skill) | 1 |
+| 75 | [leonxlnx/taste-skill](https://github.com/leonxlnx/taste-skill) | 13 |
+| 76 | [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) | 1 |
+| 77 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | 1 |
+| 78 | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | 1 |
+| 79 | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | 9 |
+| 80 | [vercel-labs/skills](https://github.com/vercel-labs/skills) | 1 |
+| 81 | [ybouane/liquidglass](https://github.com/ybouane/liquidglass) | 1 |
+| 82 | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | 8 |
+| 83 | [jakubkrehel/make-interfaces-feel-better](https://github.com/jakubkrehel/make-interfaces-feel-better) | 1 |
+| 84 | [Jakeschincariol/replica-skill](https://github.com/Jakeschincariol/replica-skill) | 11 |
+| 85 | [nigelguy007/selfhost-client-stack](https://github.com/nigelguy007/selfhost-client-stack) | 7 |
+| 86 | [referodesign/refero_skill](https://github.com/referodesign/refero_skill) | 1 |
+| 87 | [nigelguy007/book-studio](https://github.com/nigelguy007/book-studio) | 2 |
+| 88 | [Jakeschincariol/linkedin-agent-skill](https://github.com/Jakeschincariol/linkedin-agent-skill) | 11 |
+| 89 | [latent-spaces/brag](https://github.com/latent-spaces/brag) | 2 |
+| 90 | [goodnight000/api-anything](https://github.com/goodnight000/api-anything) | 1 |
+| 91 | [heydamir/unslop](https://github.com/heydamir/unslop) | 1 |
+| 92 | [mohamedishagg/watch-skill](https://github.com/mohamedishagg/watch-skill) | 1 |
+| 93 | [nutlope/hallmark](https://github.com/nutlope/hallmark) | 1 |
+| 94 | [nigelguy007/instagramskills](https://github.com/nigelguy007/instagramskills) | 13 |
+| 95 | [nigelguy007/reverseengineeranything](https://github.com/nigelguy007/reverseengineeranything) | 2 |
+| 96 | [andrewyng/openworker](https://github.com/andrewyng/openworker) | 1 |
+| 97 | [Jakubantalik/transitions.dev](https://github.com/Jakubantalik/transitions.dev) | 3 |
+| 98 | [nexu-io/open-design](https://github.com/nexu-io/open-design) | 112 |
+| 99 | [uploads/boardroom-strategy-decks](https://github.com/uploads/boardroom-strategy-decks) | 25 |
+| 100 | [uploads/consulting-slide-design](https://github.com/uploads/consulting-slide-design) | 18 |
+| 101 | [psabbagh/startup-skill](https://github.com/psabbagh/startup-skill) | 7 |
+| 102 | [oil-oil/oil-motion](https://github.com/oil-oil/oil-motion) | 1 |
+| 103 | [ClickHouse/agent-skills](https://github.com/ClickHouse/agent-skills) | 11 |
+| 104 | [cloudflare/skills](https://github.com/cloudflare/skills) | 24 |
+| 105 | [hashicorp/agent-skills](https://github.com/hashicorp/agent-skills) | 20 |
+| 106 | [huggingface/skills](https://github.com/huggingface/skills) | 20 |
+| 107 | [supabase/agent-skills](https://github.com/supabase/agent-skills) | 2 |
+| 108 | [trailofbits/skills](https://github.com/trailofbits/skills) | 99 |
+| 109 | [nigelguy007/ops](https://github.com/nigelguy007/ops) | 1 |
+| 110 | [nigelguy007/agent-kit](skills/nigelguy007_agent-kit/) | 2 |
+| 111 | [Jakeschincariol/founder-skill](https://github.com/Jakeschincariol/founder-skill) | 11 |
 
 ### Source repositories with no installable skills
 
@@ -140,7 +139,7 @@ Each skill is stored under `skills/<owner>_<repo>/...`, preserving its origin pa
 
 - **Google Drive folders** (3 links in the request) — cloud storage, not git repositories; cannot be installed as Claude skills.
 
-## All installed skills (3054)
+## All installed skills (3011)
 
 | Skill | Source repo | Description | Trigger |
 |-------|-------------|-------------|---------|
@@ -2201,49 +2200,6 @@ Each skill is stored under `skills/<owner>_<repo>/...`, preserving its origin pa
 | `preservation-verifier` | conorbronsdon/avoid-ai-writing | Use when the user provides an original and rewritten version, asks whether a rewrite preserved protected content, or wants a deterministic check for code, frontmatter, quotes, tables, links, paths,… | Use when the user provides an original and rewritten version, asks whether a rewrite preserved protected content, or wants a deterministic check for code,… |
 | `voice-preserving-rewriter` | conorbronsdon/avoid-ai-writing | Use when the user asks to rewrite, humanize, clean up, or remove AI-isms from text while preserving the writer's voice, facts, intent, structure, register, and protected material. | Use when the user asks to rewrite, humanize, clean up, or remove AI-isms from text while preserving the writer's voice, facts, intent, structure, register, and… |
 | `user-research-cookiy` | cookiy-ai/user-research-skill | End-to-end user research assistant — qualitative and quantitative. Use this skill whenever the user mentions user research, user interviews, discussion guides, interview guides, research plans, qualitative research, quantitative research,… | trigger when users want to talk to customers, conduct discovery research, create a study or survey, analyze interview data, run AI-moderated interviews, or collect survey responses. |
-| `ab-testing` | coreyhaines31/marketingskills | When the user wants to plan, design, or implement an A/B test or experiment, or build a growth experimentation program. Also use when the user mentions "A/B test," "split test," "experiment," "test this change," "variant copy,"… | use when the user mentions "A/B test," "split test," "experiment," "test this change," "variant copy," "multivariate test," "hypothesis," "should I test this," "which version is better," "test two… |
-| `ad-creative` | coreyhaines31/marketingskills | When the user wants to generate, iterate, or scale ad creative — headlines, descriptions, primary text, or full ad variations — for any paid advertising platform. Also use when the user mentions 'ad copy variations,' 'ad creative,'… | use when the user mentions 'ad copy variations,' 'ad creative,' 'generate headlines,' 'RSA headlines,' 'bulk ad copy,' 'ad iterations,' 'creative testing,' 'ad performance optimization,' 'write me… |
-| `ads` | coreyhaines31/marketingskills | When the user wants help with paid advertising campaigns on Google Ads, Meta (Facebook/Instagram), LinkedIn, Twitter/X, or other ad platforms. Also use when the user mentions 'PPC,' 'paid media,' 'ROAS,' 'CPA,' 'ad campaign,'… | use when the user mentions 'PPC,' 'paid media,' 'ROAS,' 'CPA,' 'ad campaign,' 'retargeting,' 'audience targeting,' 'Google Ads,' 'Facebook ads,' 'LinkedIn ads,' 'ad budget,' 'cost per click,' 'ad… |
-| `ai-seo` | coreyhaines31/marketingskills | When the user wants to optimize content for AI search engines, get cited by LLMs, or appear in AI-generated answers. Also use when the user mentions 'AI SEO,' 'AEO,' 'GEO,' 'LLMO,' 'answer engine optimization,' 'generative engine… | use when the user mentions 'AI SEO,' 'AEO,' 'GEO,' 'LLMO,' 'answer engine optimization,' 'generative engine optimization,' 'LLM optimization,' 'AI Overviews,' 'optimize for ChatGPT,' 'optimize for… |
-| `analytics` | coreyhaines31/marketingskills | When the user wants to set up, improve, or audit analytics tracking and measurement. Also use when the user mentions "set up tracking," "GA4," "Google Analytics," "conversion tracking," "event tracking," "UTM parameters," "tag manager,"… | use when the user mentions "set up tracking," "GA4," "Google Analytics," "conversion tracking," "event tracking," "UTM parameters," "tag manager," "GTM," "analytics implementation," "tracking plan,"… |
-| `aso` | coreyhaines31/marketingskills | When the user wants to audit or optimize an App Store or Google Play listing. Also use when the user mentions 'ASO audit,' 'app store optimization,' 'optimize my app listing,' 'improve app visibility,' 'app store ranking,' 'audit my… | use when the user mentions 'ASO audit,' 'app store optimization,' 'optimize my app listing,' 'improve app visibility,' 'app store ranking,' 'audit my listing,' 'why aren't people downloading my app,'… |
-| `churn-prevention` | coreyhaines31/marketingskills | When the user wants to reduce churn, build cancellation flows, set up save offers, recover failed payments, or implement retention strategies. Also use when the user mentions 'churn,' 'cancel flow,' 'offboarding,' 'save offer,' 'dunning,'… | use when the user mentions 'churn,' 'cancel flow,' 'offboarding,' 'save offer,' 'dunning,' 'failed payment recovery,' 'win-back,' 'retention,' 'exit survey,' 'pause subscription,' 'involuntary… |
-| `co-marketing` | coreyhaines31/marketingskills | When the user wants to find co-marketing partners, plan joint campaigns, or brainstorm partnership opportunities. Use when the user says 'co-marketing,' 'partner marketing,' 'joint campaign,' 'who should we partner with,' 'integration… | Use when the user says 'co-marketing,' 'partner marketing,' 'joint campaign,' 'who should we partner with,' 'integration marketing,' 'cross-promotion,' 'collaborate with another company,'… |
-| `cold-email` | coreyhaines31/marketingskills | Write B2B cold emails and follow-up sequences that get replies. Use when the user wants to write cold outreach emails, prospecting emails, cold email campaigns, sales development emails, or SDR emails. Also use when the user mentions "cold… | Use when the user wants to write cold outreach emails, prospecting emails, cold email campaigns, sales development emails, or SDR emails. |
-| `community-marketing` | coreyhaines31/marketingskills | Build and leverage online communities to drive product growth and brand loyalty. Use when the user wants to create a community strategy, grow a Discord or Slack community, manage a forum or subreddit, build brand advocates, increase… | Use when the user wants to create a community strategy, grow a Discord or Slack community, manage a forum or subreddit, build brand advocates, increase word-of-mouth, drive community-led growth,… |
-| `competitor-profiling` | coreyhaines31/marketingskills | When the user wants to research, profile, or analyze competitors from their URLs. Also use when the user mentions 'competitor profile,' 'competitor research,' 'competitor analysis,' 'profile this competitor,' 'analyze competitor,'… | use when the user mentions 'competitor profile,' 'competitor research,' 'competitor analysis,' 'profile this competitor,' 'analyze competitor,' 'competitive intelligence,' 'competitor deep dive,'… |
-| `competitors` | coreyhaines31/marketingskills | When the user wants to create competitor comparison or alternative pages for SEO and sales enablement. Also use when the user mentions 'alternative page,' 'vs page,' 'competitor comparison,' 'comparison page,' '[Product] vs [Product],'… | use when the user mentions 'alternative page,' 'vs page,' 'competitor comparison,' 'comparison page,' '[Product] vs [Product],' '[Product] alternative,' 'competitive landing pages,' 'how do we… |
-| `content-strategy` | coreyhaines31/marketingskills | When the user wants to plan a content strategy, decide what content to create, or figure out what topics to cover. Also use when the user mentions "content strategy," "what should I write about," "content ideas," "blog strategy," "topic… | use when the user mentions "content strategy," "what should I write about," "content ideas," "blog strategy," "topic clusters," "content planning," "editorial calendar," "content marketing," "content… |
-| `copy-editing` | coreyhaines31/marketingskills | When the user wants to edit, review, or improve existing marketing copy, or refresh outdated content. Also use when the user mentions 'edit this copy,' 'review my copy,' 'copy feedback,' 'proofread,' 'polish this,' 'make this better,'… | use when the user mentions 'edit this copy,' 'review my copy,' 'copy feedback,' 'proofread,' 'polish this,' 'make this better,' 'copy sweep,' 'tighten this up,' 'this reads awkwardly,' 'clean up this… |
-| `copywriting` | coreyhaines31/marketingskills | When the user wants to write, rewrite, or improve marketing copy for any page — including homepage, landing pages, pricing pages, feature pages, about pages, or product pages. Also use when the user says "write copy for," "improve this… | use when the user says "write copy for," "improve this copy," "rewrite this page," "marketing copy," "headline help," "CTA copy," "value proposition," "tagline," "subheadline," "hero section copy,"… |
-| `cro` | coreyhaines31/marketingskills | When the user wants to optimize, improve, or increase conversions on any marketing page or form — including homepage, landing pages, pricing pages, feature pages, lead capture forms, or contact forms. Also use when the user says 'CRO,'… | use when the user says 'CRO,' 'conversion rate optimization,' 'this page isn't converting,' 'improve conversions,' 'why isn't this page working,' 'my landing page sucks,' 'form abandonment,'… |
-| `customer-research` | coreyhaines31/marketingskills | When the user wants to conduct, analyze, or synthesize customer research. Use when the user mentions "customer research," "ICP research," "talk to customers," "analyze transcripts," "customer interviews," "survey analysis," "support ticket… | Use when the user mentions "customer research," "ICP research," "talk to customers," "analyze transcripts," "customer interviews," "survey analysis," "support ticket analysis," "voice of customer,"… |
-| `directory-submissions` | coreyhaines31/marketingskills | When the user wants to submit their product to startup, SaaS, AI, agent, MCP, no-code, or review directories for backlinks, domain rating, and discovery. Also use when the user mentions "directory submissions," "submit to directories,"… | use when the user mentions "directory submissions," "submit to directories," "backlinks from directories," "list my product," "submit to Product Hunt," "BetaList," "TAAFT," "Futurepedia," "G2… |
-| `emails` | coreyhaines31/marketingskills | When the user wants to create or optimize an email sequence, drip campaign, automated email flow, or lifecycle email program. Also use when the user mentions "email sequence," "drip campaign," "nurture sequence," "onboarding emails,"… | use when the user mentions "email sequence," "drip campaign," "nurture sequence," "onboarding emails," "welcome sequence," "re-engagement emails," "email automation," "lifecycle emails,"… |
-| `free-tools` | coreyhaines31/marketingskills | When the user wants to plan, evaluate, or build a free tool for marketing purposes — lead generation, SEO value, or brand awareness. Also use when the user mentions "engineering as marketing," "free tool," "marketing tool," "calculator,"… | use when the user mentions "engineering as marketing," "free tool," "marketing tool," "calculator," "generator," "interactive tool," "lead gen tool," "build a tool for leads," "free resource," "ROI… |
-| `image` | coreyhaines31/marketingskills | When the user wants to create, generate, edit, or optimize images for marketing — blog heroes, social graphics, product mockups, profile banners, listing visuals, or brand assets. Also use when the user mentions 'AI image generation,'… | use when the user mentions 'AI image generation,' 'generate an image,' 'create a graphic,' 'product mockup,' 'hero image,' 'social media graphic,' 'banner image,' 'cover photo,' 'profile banner,'… |
-| `launch` | coreyhaines31/marketingskills | When the user wants to plan a product launch, feature announcement, or release strategy. Also use when the user mentions 'launch,' 'Product Hunt,' 'feature release,' 'announcement,' 'go-to-market,' 'beta launch,' 'early access,'… | use when the user mentions 'launch,' 'Product Hunt,' 'feature release,' 'announcement,' 'go-to-market,' 'beta launch,' 'early access,' 'waitlist,' 'product update,' 'how do I launch this,' 'launch… |
-| `lead-magnets` | coreyhaines31/marketingskills | When the user wants to create, plan, or optimize a lead magnet for email capture or lead generation. Also use when the user mentions "lead magnet," "gated content," "content upgrade," "downloadable," "ebook," "cheat sheet," "checklist,"… | use when the user mentions "lead magnet," "gated content," "content upgrade," "downloadable," "ebook," "cheat sheet," "checklist," "template download," "opt-in," "freebie," "PDF download," "resource… |
-| `marketing-ideas` | coreyhaines31/marketingskills | When the user needs marketing ideas, inspiration, or strategies for their SaaS or software product. Also use when the user asks for 'marketing ideas,' 'growth ideas,' 'how to market,' 'marketing strategies,' 'marketing tactics,' 'ways to… | use when the user asks for 'marketing ideas,' 'growth ideas,' 'how to market,' 'marketing strategies,' 'marketing tactics,' 'ways to promote,' 'ideas to grow,' 'what else can I try,' 'I don't know… |
-| `marketing-plan` | coreyhaines31/marketingskills | When the user needs a comprehensive marketing plan for a client, a company they advise, or their own product. Also use when the user mentions "marketing plan," "growth plan," "GTM plan," "go-to-market plan," "AARRR plan," "90-day marketing… | use when the user mentions "marketing plan," "growth plan," "GTM plan," "go-to-market plan," "AARRR plan," "90-day marketing plan," "12-month marketing roadmap," "fractional CMO plan," or "fCMO plan. |
-| `marketing-psychology` | coreyhaines31/marketingskills | When the user wants to apply psychological principles, mental models, or behavioral science to marketing. Also use when the user mentions 'psychology,' 'mental models,' 'cognitive bias,' 'persuasion,' 'behavioral science,' 'why people… | apply psychological principles, mental models, or behavioral science to marketing. |
-| `onboarding` | coreyhaines31/marketingskills | When the user wants to optimize post-signup onboarding, user activation, first-run experience, or time-to-value. Also use when the user mentions "onboarding flow," "activation rate," "user activation," "first-run experience," "empty… | run experience, or time-to-value. |
-| `paywalls` | coreyhaines31/marketingskills | When the user wants to create or optimize in-app paywalls, upgrade screens, upsell modals, or feature gates. Also use when the user mentions "paywall," "upgrade screen," "upgrade modal," "upsell," "feature gate," "convert free to paid,"… | use when the user mentions "paywall," "upgrade screen," "upgrade modal," "upsell," "feature gate," "convert free to paid," "freemium conversion," "trial expiration screen," "limit reached screen,"… |
-| `popups` | coreyhaines31/marketingskills | When the user wants to create or optimize popups, modals, overlays, slide-ins, or banners for conversion purposes. Also use when the user mentions "exit intent," "popup conversions," "modal optimization," "lead capture popup," "email… | use when the user mentions "exit intent," "popup conversions," "modal optimization," "lead capture popup," "email popup," "announcement banner," "overlay," "collect emails with a popup," "exit… |
-| `pricing` | coreyhaines31/marketingskills | When the user wants help with pricing decisions, packaging, or monetization strategy. Also use when the user mentions 'pricing,' 'pricing tiers,' 'freemium,' 'free trial,' 'packaging,' 'price increase,' 'value metric,' 'Van Westendorp,'… | use when the user mentions 'pricing,' 'pricing tiers,' 'freemium,' 'free trial,' 'packaging,' 'price increase,' 'value metric,' 'Van Westendorp,' 'willingness to pay,' 'monetization,' 'how much… |
-| `product-marketing` | coreyhaines31/marketingskills | When the user wants to create or update their product marketing context document. Also use when the user mentions 'product context,' 'marketing context,' 'set up context,' 'positioning,' 'who is my target audience,' 'describe my product,'… | use when the user mentions 'product context,' 'marketing context,' 'set up context,' 'positioning,' 'who is my target audience,' 'describe my product,' 'ICP,' 'ideal customer profile,' or wants to… |
-| `programmatic-seo` | coreyhaines31/marketingskills | When the user wants to create SEO-driven pages at scale using templates and data. Also use when the user mentions "programmatic SEO," "template pages," "pages at scale," "directory pages," "location pages," "[keyword] + [city] pages,"… | use when the user mentions "programmatic SEO," "template pages," "pages at scale," "directory pages," "location pages," "[keyword] + [city] pages," "comparison pages," "integration pages," "building… |
-| `prospecting` | coreyhaines31/marketingskills | When the user wants to find, qualify, and build a list of prospects to reach out to — across B2B SaaS, general B2B, or local small businesses. Also use when the user mentions "prospecting," "build a prospect list," "find prospects," "find… | use when the user mentions "prospecting," "build a prospect list," "find prospects," "find leads," "lead gen list," "find SaaS companies that," "find B2B companies," "find local businesses," "ICP-fit… |
-| `referrals` | coreyhaines31/marketingskills | When the user wants to create, optimize, or analyze a referral program, affiliate program, or word-of-mouth strategy. Also use when the user mentions 'referral,' 'affiliate,' 'ambassador,' 'word of mouth,' 'viral loop,' 'refer a friend,'… | use when the user mentions 'referral,' 'affiliate,' 'ambassador,' 'word of mouth,' 'viral loop,' 'refer a friend,' 'partner program,' 'referral incentive,' 'how to get referrals,' 'customers… |
-| `revops` | coreyhaines31/marketingskills | When the user wants help with revenue operations, lead lifecycle management, or marketing-to-sales handoff processes. Also use when the user mentions 'RevOps,' 'revenue operations,' 'lead scoring,' 'lead routing,' 'MQL,' 'SQL,' 'pipeline… | use when the user mentions 'RevOps,' 'revenue operations,' 'lead scoring,' 'lead routing,' 'MQL,' 'SQL,' 'pipeline stages,' 'deal desk,' 'CRM automation,' 'marketing-to-sales handoff,' 'data… |
-| `sales-enablement` | coreyhaines31/marketingskills | When the user wants to create sales collateral, pitch decks, one-pagers, objection handling docs, or demo scripts. Also use when the user mentions 'sales deck,' 'pitch deck,' 'one-pager,' 'leave-behind,' 'objection handling,'… | use when the user mentions 'sales deck,' 'pitch deck,' 'one-pager,' 'leave-behind,' 'objection handling,' 'deal-specific ROI analysis,' 'demo script,' 'talk track,' 'sales playbook,' 'proposal… |
-| `schema` | coreyhaines31/marketingskills | When the user wants to add, fix, or optimize schema markup and structured data on their site. Also use when the user mentions "schema markup," "structured data," "JSON-LD," "rich snippets," "schema.org," "FAQ schema," "product schema,"… | use when the user mentions "schema markup," "structured data," "JSON-LD," "rich snippets," "schema. |
-| `seo-audit` | coreyhaines31/marketingskills | When the user wants to audit, review, or diagnose SEO issues on their site. Also use when the user mentions "SEO audit," "technical SEO," "why am I not ranking," "SEO issues," "on-page SEO," "meta tags review," "SEO health check," "my… | use when the user mentions "SEO audit," "technical SEO," "why am I not ranking," "SEO issues," "on-page SEO," "meta tags review," "SEO health check," "my traffic dropped," "lost rankings," "not… |
-| `signup` | coreyhaines31/marketingskills | When the user wants to optimize signup, registration, account creation, or trial activation flows. Also use when the user mentions "signup conversions," "registration friction," "signup form optimization," "free trial signup," "reduce… | use when the user mentions "signup conversions," "registration friction," "signup form optimization," "free trial signup," "reduce signup dropoff," "account creation flow," "people aren't signing… |
-| `site-architecture` | coreyhaines31/marketingskills | When the user wants to plan, map, or restructure their website's page hierarchy, navigation, URL structure, or internal linking. Also use when the user mentions "sitemap," "site map," "visual sitemap," "site structure," "page hierarchy,"… | use when the user mentions "sitemap," "site map," "visual sitemap," "site structure," "page hierarchy," "information architecture," "IA," "navigation design," "URL structure," "breadcrumbs,"… |
-| `sms` | coreyhaines31/marketingskills | When the user wants to plan, build, or optimize SMS or MMS marketing — including welcome flows, abandoned cart texts, post-purchase, win-back, promotional sends, or transactional/auth SMS. Also use when the user mentions "SMS marketing,"… | use when the user mentions "SMS marketing," "text message campaigns," "SMS sequence," "SMS automation," "abandoned cart text," "post-purchase SMS," "Klaviyo SMS," "Postscript," "Attentive," "Twilio,"… |
-| `social` | coreyhaines31/marketingskills | When the user wants help creating, scheduling, or optimizing social media content for LinkedIn, Twitter/X, Instagram, TikTok, Facebook, or other platforms. Also use when the user mentions 'LinkedIn post,' 'Twitter thread,' 'social media,'… | use when the user mentions 'LinkedIn post,' 'Twitter thread,' 'social media,' 'content calendar,' 'social scheduling,' 'engagement,' 'viral content,' 'what should I post,' 'repurpose this content,'… |
-| `video` | coreyhaines31/marketingskills | When the user wants to create, generate, or produce video content using AI tools or programmatic frameworks. Also use when the user mentions 'video production,' 'AI video,' 'Remotion,' 'Hyperframes,' 'HeyGen,' 'Synthesia,' 'Veo,' 'Sora,'… | use when the user mentions 'video production,' 'AI video,' 'Remotion,' 'Hyperframes,' 'HeyGen,' 'Synthesia,' 'Veo,' 'Sora,' 'Runway,' 'Kling,' 'Seedance,' 'Hailuo,' 'MiniMax,' 'Pika,' 'Hunyuan,'… |
 | `acestep` | digitalsamba/claude-code-video-toolkit | AI music generation with ACE-Step 1.5 — background music, vocal tracks, covers, stem extraction, audio repainting, and continuation for video production. Use when generating music, soundtracks, jingles, or working with audio stems.… | Use when generating music, soundtracks, jingles, or working with audio stems. |
 | `elevenlabs` | digitalsamba/claude-code-video-toolkit | Generate AI voiceovers, sound effects, and music using ElevenLabs APIs. Use when creating audio content for videos, podcasts, or games. Triggers include generating voiceovers, narration, dialogue, sound effects from descriptions,… | Use when creating audio content for videos, podcasts, or games. |
 | `ffmpeg` | digitalsamba/claude-code-video-toolkit | Video and audio processing with FFmpeg. Use for format conversion, resizing, compression, audio extraction, and preparing assets for Remotion. Triggers include converting GIF to MP4, resizing video, extracting audio, compressing files, or… | Use for format conversion, resizing, compression, audio extraction, and preparing assets for Remotion. |
