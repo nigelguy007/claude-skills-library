@@ -3,7 +3,7 @@ name: ig-profile
 description: >-
   Score an Instagram profile out of 100 against a 12-part rubric and rewrite
   the parts that lose points - name field, bio, link, highlights, pinned three,
-  grid. Use when the user says "optimize my profile", "fix my bio", "score my
+  grid - so more of the people who visit it follow. Use when the user says "optimize my profile", "fix my bio", "score my
   Instagram", "why don't people follow me", or pastes their profile and asks how
   it reads.
 ---
@@ -13,14 +13,21 @@ description: >-
 Almost everybody optimises the wrong thing here. The profile is not a
 storefront people browse. It is a **decision screen**, arrived at from one
 reel, and it gets about three seconds to answer one question: is there more of
-that here, and is it for me.
+that here, and is it for me. Get that answer right and more of the people who
+land on it follow. That is the whole job of this skill.
 
 ## Input
 
-Ask the user to paste or screenshot: the name field, the handle, the bio, what
-the link points to, the highlight names, what is pinned, and the first nine
-grid covers. A screenshot of the top of the profile plus the first two grid
-rows is enough for a first pass.
+If this session has a browser connected (Claude in Chrome or the app's own
+browser) and the user gives their handle, open `instagram.com/{handle}` once
+and read it yourself: the name field, bio, link, highlights, pinned posts and
+the first nine grid covers. Read only. Never edit, follow or click anything
+that changes the account.
+
+Otherwise ask the user to paste or screenshot: the name field, the handle, the
+bio, what the link points to, the highlight names, what is pinned, and the
+first nine grid covers. A screenshot of the top of the profile plus the first
+two grid rows is enough for a first pass.
 
 Do not log into Instagram on their behalf.
 

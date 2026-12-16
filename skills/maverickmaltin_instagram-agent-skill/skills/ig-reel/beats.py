@@ -28,7 +28,8 @@ import sys
 
 WORD_RE = re.compile(r"[A-Za-z0-9$%'’-]+")
 SENT_RE = re.compile(r"[^.!?]+[.!?]*")
-CONCRETE_RE = re.compile(r"\$\s?\d|\b\d[\d,.]*\b|(?<!^)\b[A-Z][a-z]{2,}\b", re.MULTILINE)
+CONCRETE_RE = re.compile(r"\$\s?\d|\b\d[\d,.]*\b|(?<!^)\b[A-Z][a-z](?:[a-z]+|[a-z]*[A-Z][A-Za-z]*)\b",
+                         re.MULTILINE)      # names include ChatGPT, GitHub, LinkedIn
 STOPWORDS = {
     "the", "a", "an", "and", "or", "but", "if", "of", "to", "in", "on", "for",
     "with", "that", "this", "it", "is", "are", "was", "were", "be", "been",
@@ -168,7 +169,7 @@ def analyse(raw, wpm=165, target=None):
 
     return {
         "wpm": wpm, "target": target,
-        "total_seconds": round(total, 2),
+        "total_seconds": round(total, 1),    # the same figure the notes print
         "total_words": sum(r["words"] for r in rows),
         "beats": rows,
         "notes": notes,

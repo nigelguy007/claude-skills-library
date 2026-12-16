@@ -1,0 +1,21 @@
+{
+  "name": "instagram-agent",
+  "description": "Thirteen Claude skills that run an Instagram account: Reels off 26 hook formulas with the hook scored before you film, the virality skill (finds the reels blowing up in your niche through your own Chrome, says why they went viral, writes new scripts in your voice), captions, carousels, stories, a profile rewrite, a weekly plan, comments, replies, DMs, repurposing, audits, and a humanizer. Nothing is posted without your yes. By Jake Schincariol; this copy kept by Maverick Maltin.",
+  "version": "1.1.0",
+  "author": {
+    "name": "Jake Schincariol",
+    "url": "https://opusjake.ai"
+  },
+  "homepage": "https://github.com/maverickmaltin/instagram-agent-skill",
+  "repository": "https://github.com/maverickmaltin/instagram-agent-skill",
+  "license": "MIT",
+  "keywords": [
+    "instagram",
+    "reels",
+    "content",
+    "writing",
+    "humanizer",
+    "social",
+    "marketing"
+  ]
+}
