@@ -43,7 +43,13 @@ NUMBER_RE = re.compile(
     r"(?:%|k\b|x\b|hrs?\b|hours?\b|mins?\b|minutes?\b"  # without a unit
     r"|days?\b|weeks?\b|months?\b|years?\b)?",
     re.IGNORECASE)
-PROPER_RE = re.compile(r"(?<!^)\b[A-Z][a-z]{2,}\b")
+# Names: "Sony", and camel case like ChatGPT, GitHub, LinkedIn and YouTube.
+NAME = r"[A-Z][a-z](?:[a-z]+|[a-z]*[A-Z][A-Za-z]*)"
+PROPER_RE = re.compile(r"(?<!^)\b" + NAME + r"\b")
+NAME_RE = re.compile(NAME + r"(?:['’]s)?$")       # one word, for FRONTLOAD
+# "This is the new..." is The Reveal (#24), not a weak opener: the object is
+# the payload.
+REVEAL_RE = re.compile(r"(?i)^\s*(?:so,?\s+)?this is (?:the |my )?new\b")
 HASHTAG_RE = re.compile(r"(?:^|\s)#\w+")
 EMOJI_RE = re.compile(r"[\U0001F300-\U0001FAFF☀-➿]")
 
@@ -173,12 +179,14 @@ def check_frontload(text):
     hit_opener = None
     for weak in WEAK_OPENERS:
         if opener.startswith(weak) or low[0] == weak:
+            if weak == "this is" and REVEAL_RE.match(text):
+                continue
             penalty, hit_opener = 30, weak
             break
     payload = None
     for i, token in enumerate(low):
         if (token in STAKES or token in SPOKEN_NUMBERS or token in MONEY_WORDS
-                or NUMBER_RE.match(w[i]) or (i and PROPER_RE.match(w[i]))):
+                or NUMBER_RE.match(w[i]) or (i and NAME_RE.match(w[i]))):
             payload = i
             break
     if payload is None:

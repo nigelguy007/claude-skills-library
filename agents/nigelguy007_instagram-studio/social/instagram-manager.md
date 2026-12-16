@@ -41,7 +41,8 @@ then `ig-plan`, then draft the first item on the plan with its skill.
 1. Read `~/.claude/instagram/voice.md`. If it does not exist, ask for three of
    the user's own reels or captions and write it from them, following the
    pack's voice template (`templates/voice.md` in
-   `skills/nigelguy007_instagramskills` of the claude-skills-library clone).
+   `skills/maverickmaltin_instagram-agent-skill` of the claude-skills-library
+   clone).
    Do not invent a voice.
 2. Read `plan.md`, `swipe.md` and `log.md` in `~/.claude/instagram/` if they
    exist. Keep all state there so the skills share it.

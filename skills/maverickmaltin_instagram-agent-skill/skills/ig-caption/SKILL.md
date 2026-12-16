@@ -13,9 +13,13 @@ description: >-
 One tool lives in this folder and it runs:
 
 ```bash
-python3 caption.py caption.txt
-python3 caption.py caption.txt --keywords "client proposals,agency pricing"
+python3 "${CLAUDE_SKILL_DIR}/caption.py" caption.txt
+python3 "${CLAUDE_SKILL_DIR}/caption.py" caption.txt --keywords "client proposals,agency pricing"
 ```
+
+The scripts sit in this skill's folder, normally
+`~/.claude/skills/ig-caption/`. Input and output files stay in the user's
+working folder.
 
 It prints the caption the way the feed prints it: the first 125 characters in a
 box, everything else behind the tap. Read that box before you read anything
@@ -78,7 +82,7 @@ that reads normally. "Client proposals" as words in line three, not
 Ask for two or three of those terms, then pass them to the linter:
 
 ```bash
-python3 caption.py draft.txt --keywords "client proposals,agency pricing"
+python3 "${CLAUDE_SKILL_DIR}/caption.py" draft.txt --keywords "client proposals,agency pricing"
 ```
 
 ## Rules

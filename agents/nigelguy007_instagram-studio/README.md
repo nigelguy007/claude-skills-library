@@ -1,7 +1,8 @@
 # instagram-studio
 
 One subagent, `instagram-manager`, that runs an Instagram account using the 13
-`ig-*` skills in `skills/nigelguy007_instagramskills` (mirror of
+`ig-*` skills in `skills/maverickmaltin_instagram-agent-skill` (mirror of
+`maverickmaltin/instagram-agent-skill`, a fork of
 `Jakeschincariol/instagram-agent-skill`, MIT).
 
 It routes each request to the right skill (`ig-viral`, `ig-plan`, `ig-reel`,
@@ -15,7 +16,7 @@ It never posts, schedules or sends anything.
 Install (the skills must be installed too):
 
 ```bash
-./install.sh --source nigelguy007_instagramskills
+./install.sh --source maverickmaltin_instagram-agent-skill
 ./install.sh --agents --source nigelguy007_instagram-studio
 ```
 

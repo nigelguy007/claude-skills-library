@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "instagram-agent-skill",
+  "description": "The Instagram agent skill pack for Claude",
+  "owner": {
+    "name": "Maverick Maltin",
+    "url": "https://mavgpt.ai"
+  },
+  "plugins": [
+    {
+      "name": "instagram-agent",
+      "description": "Thirteen Claude skills that run an Instagram account, including a scored hook panel, the virality skill, a caption linter and a humanizer. By Jake Schincariol.",
+      "source": "./",
+      "category": "productivity",
+      "homepage": "https://github.com/maverickmaltin/instagram-agent-skill"
+    }
+  ]
+}

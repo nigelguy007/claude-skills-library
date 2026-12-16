@@ -1,71 +1,138 @@
 # The Instagram agent skill
 
-Thirteen Claude skills that run an Instagram account. Free, MIT, no signup, no
-API key, nothing to connect.
+Connect Claude to your Instagram. Thirteen free Claude skills, each doing a
+different job on your account:
 
-One of them writes your Reels off 26 hook formulas and scores the hook before
-you waste a take on it. One goes and finds the reels that are actually working
-in your niche and ranks them by how far each beat its own account. One writes
-the caption and shows you exactly what the feed shows before the "... more".
-One scores your profile out of 100 and rewrites what lost points. One plans the
-week.
+- **Reel scripts** off 26 proven hook formulas, with your hook **scored before
+  you film it**.
+- **Comments** on other people's posts and **replies** to the comments on yours.
+- A **profile rewrite**, so more of the people who visit follow you.
+- A **weekly plan**: what to post, when to post it, and who you're creating it for.
+- **The virality skill**: finds the reels blowing up in your niche right now,
+  breaks down why they went viral (the hooks, the structures), and turns that
+  into brand new scripts written in your voice for your audience.
+- **The humanizer**: strips the em dashes, the AI-sounding words and the
+  invisible characters out of every draft, then scores it on five AI-detection
+  checks.
 
-And one is the humanizer, which is the reason the rest are usable. It strips
-the em dashes, the slop vocabulary and the invisible watermark characters out
-of a draft, then scores what is left against a five-check panel before you ever
-see it.
+Free, MIT. No signup, no API key. **Nothing gets posted until you say yes.**
+These skills write. You post.
 
-**Nothing gets posted until you say yes.** These skills write. You post.
+Built on [Jake Schincariol's instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill),
+which did the hard work. This copy keeps his 13 skills and tools and adds a
+one-line install, a virality skill that writes full scripts, and a few fixes
+([what's different](#whats-different-in-this-copy)).
 
-## Install
-
-Paste this into Claude:
+## Install in 30 seconds
+1. Open the **Claude desktop app** and click **Code**. Under the message box,
+   keep **Local** picked and choose a folder.
+2. Paste this link and say **install this skill**:
 
 ```
-https://github.com/Jakeschincariol/instagram-agent-skill
-
-Install this skill, then confirm /ig-reel works.
+https://github.com/maverickmaltin/instagram-agent-skill
+install this skill
 ```
 
-Or do it yourself, in Claude Code:
+3. Start a new Code chat and try it: *write me a reel about* and one idea.
+
+You need a paid Claude plan (Pro or higher), because the Code tab isn't on the
+Free plan. It has to be **Code**: pasting the link into a normal chat doesn't
+install anything.
+
+### What "install this skill" does
+
+It puts the 13 skill folders in `~/.claude/skills/`, where Claude Code finds
+personal skills in every session. On a Mac, Linux, or Windows with Git Bash,
+that's one command:
 
 ```bash
-git clone https://github.com/Jakeschincariol/instagram-agent-skill.git
-cp -r instagram-agent-skill/skills/ig-* ~/.claude/skills/
+mkdir -p ~/.claude/skills && cd ~/.claude/skills && curl -fsSL https://github.com/maverickmaltin/instagram-agent-skill/archive/refs/heads/main.tar.gz | tar -xz && cp -R instagram-agent-skill-main/skills/ig-* . && rm -rf instagram-agent-skill-main && ls -d ig-*
 ```
 
-Or as a plugin:
+It downloads this repo, copies the 13 `skills/ig-*` folders across, deletes the
+download and lists what's installed: `ig-audit` to `ig-viral`. Cloning the repo
+and copying the same folders does the same thing. `templates/voice.md` stays
+where it is: the skills write your own voice file from your reels the first
+time.
 
-```
-/plugin marketplace add Jakeschincariol/instagram-agent-skill
-/plugin install instagram-agent
-```
+After installing:
 
-Project-local instead of global: copy the same folders into your repo's
-`.claude/skills/`. No Claude Code at all? Paste any single `SKILL.md` at the top
-of a chat and it runs as a mode. You lose the five Python tools, which is most
-of the point of `/ig-reel` and `/ig-human`, but the rest works.
+- **New skills show up in a new Code chat.** If typing `/ig-` shows nothing,
+  start one, or type `/reload-skills`.
+- **Python 3 runs the tools** (the hook scorer, the beat sheet, the humanizer's
+  scores). Check with `python3 --version`. On a Mac, if it's missing, a box
+  from Apple offers to install it for free.
+- **The virality skill needs Claude in Chrome** (next section).
 
-Then spend ten minutes on `templates/voice.md`. Copy it to
-`~/.claude/instagram/voice.md` and fill it in, or send Claude three of your own
-reels and say "write my voice.md from these". Every skill reads that file. It
-matters more here than on other platforms, because you have to say the words
-out loud.
+To remove it all: `rm -rf ~/.claude/skills/ig-* ~/.claude/instagram` (the
+second folder holds your voice file, swipe file and log).
+
+### Other ways to install
+
+- **As a plugin**, inside Claude Code: `/plugin marketplace add maverickmaltin/instagram-agent-skill`,
+  then `/plugin install instagram-agent@instagram-agent-skill`. Plugin commands
+  get a prefix: `/instagram-agent:ig-reel`.
+- **For one project only:** copy the `skills/ig-*` folders into that project's
+  `.claude/skills/` instead.
+- **No Claude Code?** Paste any single `SKILL.md` at the top of a chat and it
+  runs as a mode. You lose the Python tools (the hook scorer, the beat sheet,
+  the humanizer's scores), which is most of the point of `/ig-reel` and
+  `/ig-human`.
+
+## Connect Chrome for the virality skill
+
+The virality skill reads reels the way you do: in your own Chrome, where you're
+already logged in to Instagram. It uses the free
+[Claude in Chrome](https://support.claude.com/en/articles/12012173) extension,
+which comes with paid Claude plans.
+
+1. In Chrome, add **Claude in Chrome** from the Chrome Web Store and sign in
+   with the same Claude account.
+2. In the Claude app, open **Plugins > Connectors** (**Customize > Connectors**
+   on some accounts) and switch on **Claude in Chrome**.
+3. Log in to Instagram in that Chrome yourself.
+
+Then start a new Code chat and say: *find the reels blowing up in my niche right
+now, figure out exactly why they went viral and turn them into brand new
+scripts in my voice.*
+
+If Claude opens its own built-in browser instead, Instagram won't be logged in:
+say "use my Chrome", or set **Preferred browser** to Chrome in the app's
+Settings. In Claude Code in a terminal, start it with `claude --chrome`.
+
+The skill only reads: it never likes, follows, comments, DMs or posts, and it
+never asks for your password.
+
+## Try these first
+
+| Say this | What you get |
+| --- | --- |
+| `/ig-reel` + one idea | Three hooks from 26 formulas, scored, then the full script, on-screen text and a timed beat sheet |
+| *Find the reels blowing up in my niche right now, figure out exactly why they went viral and turn them into brand new scripts in my voice* | The virality skill: the top reels in your niche, why each one worked, and three new scripts in your voice |
+| *Plan my week on Instagram* | What to post each day, when, who each post is for, and 10 accounts to engage with |
+| *Rewrite my profile, my handle is @you* | A score out of 100 and the rewrites, fix-first |
+| `/ig-comment` + a post you pasted | Two comment options, different types, humanized |
+| `/ig-reply` + your comments | Every comment sorted, replies written in the order that matters |
+
+The first time, a skill asks for three of your own reels (or captions) and
+writes `~/.claude/instagram/voice.md` from them. Every skill reads that file,
+so everything after sounds like you. You can also fill in
+[`templates/voice.md`](templates/voice.md) yourself.
 
 ## The thirteen
 
 | command | what it does |
 | --- | --- |
-| `/ig-reel` | One idea into a Reel. Three hooks from [26 formulas](skills/ig-reel/hooks.json), scored, then the script, the on-screen text and a timed beat sheet. |
-| `/ig-viral` | Goes and finds what is working in your niche, ranks it by multiple over each account's own median, names the formula, writes the swipe file. |
+| `/ig-reel` | One idea into a Reel. Three hooks from [26 formulas](skills/ig-reel/hooks.json), scored before you film, then the script, the on-screen text and a timed beat sheet. |
+| `/ig-viral` | **The virality skill.** Finds the reels blowing up in your niche right now, ranks them by how far each beat its own account's usual views, breaks down why they went viral, and writes brand new scripts in your voice. |
 | `/ig-caption` | The caption, linted. Shows you the 125 characters the feed actually shows before the tap. |
 | `/ig-carousel` | Swipe posts. The cover that earns the swipe, slide copy, and the 1080x1350 files. |
 | `/ig-story` | The daily story sequence, which sticker does which job, and the DM funnel that starts with them moving first. |
-| `/ig-profile` | Scores your profile against a [12-part rubric](skills/ig-profile/rubric.json) out of 100, then rewrites in fix-first order. |
-| `/ig-plan` | The week. What to post, which format, when, and the 10 accounts to engage with. |
-| `/ig-human` | The humanizer. Two scripts that actually run. See below. |
+| `/ig-profile` | Scores your profile against a [12-part rubric](skills/ig-profile/rubric.json) out of 100, then rewrites it in fix-first order, so more of the people who visit follow. |
+| `/ig-plan` | Plans your week: what to post, which format, when, who each post is for, and the 10 accounts to engage with. |
+| `/ig-human` | **The humanizer.** Kills the em dashes and AI-sounding words, strips the invisible characters, scores the draft on five AI-detection checks. See below. |
 | `/ig-comment` | Comments on other people's posts. Nine types, picked by what the post actually is. Never "🔥🔥🔥". |
-| `/ig-reply` | The thread under your own post. Sorts into keyword / lead / substance / question / support / noise, then writes in that order. |
+| `/ig-reply` | Replies to the comments on your posts. Sorts into keyword / lead / substance / question / support / noise, then writes in that order. |
 | `/ig-dm` | The keyword delivery, the first message, the collab pitch, and the two follow-ups. Two. |
 | `/ig-repurpose` | One video, podcast or newsletter into a week of reels and carousels that each stand alone. |
 | `/ig-audit` | Post-mortem on what you already posted. Ranks by outlier multiple and sends per reach, not views. |
@@ -73,13 +140,14 @@ out loud.
 ## The five tools that actually run
 
 No dependencies, no network, nothing uploaded. They run on your machine, on
-your text.
+your text. Claude runs them for you inside the skills; to run one by hand, use
+the paths below from the repo folder (or `~/.claude/skills/` once installed).
 
 ### Hooks
 
 ```bash
-python3 hookscore.py hooks.txt              # rank your options
-python3 beats.py script.txt --target 30     # time it before you shoot it
+python3 skills/ig-reel/hookscore.py hooks.txt          # rank your options
+python3 skills/ig-reel/beats.py script.txt --target 30 # time it before you shoot it
 ```
 
 ```
@@ -124,7 +192,7 @@ BEAT SHEET  ·  73 words  ·  ~26.6s at 165 wpm  ·  target 30.0s
 ### The caption
 
 ```bash
-python3 caption.py caption.txt --keywords "client contracts,freelance pricing"
+python3 skills/ig-caption/caption.py caption.txt --keywords "client contracts,freelance pricing"
 ```
 
 Instagram gives a caption about 125 characters in the feed and hides the rest
@@ -150,12 +218,12 @@ this prints is that window, as a box, the way a scrolling stranger reads it:
 It enforces the current hashtag cap, which is **five per post**, not thirty.
 Instagram cut it on 18 December 2025.
 
-### The humanizer
+### The humanizer (`/ig-human`)
 
 ```bash
-python3 humanize.py draft.txt --report      # clean it, show every change
-python3 detect.py draft.txt                  # score it, five checks
-python3 detect.py before.txt after.txt       # prove the delta
+python3 skills/ig-human/humanize.py draft.txt --report # clean it, show every change
+python3 skills/ig-human/detect.py draft.txt            # score it, five checks
+python3 skills/ig-human/detect.py before.txt after.txt # prove the delta
 ```
 
 **What comes out automatically:**
@@ -196,10 +264,10 @@ After `humanize.py`, with the flagged structures still unrewritten:
   HUMAN SCORE   ###################.....  79.7   PASS    (+47.2)
 ```
 
-### The swipe file
+### The swipe file (inside the virality skill)
 
 ```bash
-python3 swipe.py captured.tsv --out ~/.claude/instagram/swipe.md
+python3 skills/ig-viral/swipe.py captured.tsv --out ~/.claude/instagram/swipe.md
 ```
 
 Raw views are not evidence. A 2,000,000-follower account doing 400,000 views
@@ -219,7 +287,9 @@ SWIPE FILE  ·  4 reels  ·  4 accounts  ·  baseline: account median
            "in this video I am going to show you my morning routine"
 ```
 
-## What I actually measured, which is the part worth reading
+## What Jake actually measured, which is the part worth reading
+
+*Jake Schincariol's notes from building the hook scorer, in his words.*
 
 I did not want to publish a hook scorer on the claim that it feels right, so I
 tested it. The corpus is **74 real short-form hooks**: the first three seconds
@@ -326,13 +396,53 @@ skills/ig-profile/rubric.json      the 100-point profile score
 templates/voice.md                 your voice profile. Fill this in first.
 ```
 
+## What's different in this copy
+
+Everything above is Jake's work. Changes in this copy, Dec 2026:
+
+- **One-line install from the Code tab.** Paste the link and say "install this
+  skill". It works on a fresh setup (creates `~/.claude/skills` if it's missing)
+  and doesn't need git.
+- **The virality skill goes further.** It finds the accounts in your niche
+  itself, says why each top reel went viral (hook, structure, how far it beat
+  its account), and writes three full scripts in your voice, each with a scored
+  hook and a beat sheet. It reads through your own Chrome and never clicks like,
+  follow, comment or DM.
+- **The weekly plan says who each post is for.**
+- **The profile skill can read your profile** in your browser instead of asking
+  for screenshots.
+- **Fixes:** the Python tools are found from any folder (`${CLAUDE_SKILL_DIR}`),
+  dollar amounts in the skills no longer get garbled by Claude Code's argument
+  substitution, and `swipe.py --out swipe.md` no longer crashes.
+- **The humanizer says when its score misleads:** very short text like a bio,
+  words a draft names on purpose, and reel scripts written one beat per line
+  (it now scores a script as spoken sentences).
+- **Humanizer fixes from a real run:** curly apostrophes no longer hide AI
+  phrases or contractions from the score, "delve into" counts once instead of
+  twice, spelled-out numbers ("five times") count as specifics like digits do,
+  and deleting a phrase no longer leaves stray punctuation behind ("But,
+  that's").
+- **Fixes from the reel and plan runs:** the humanizer no longer drops the
+  comma at the end of a line or capitalises a beat that carries on a sentence
+  (it said "0 removed" while changing 9 lines of a script), and it now says
+  how many lines it changed. Scripts written one beat per line score as
+  spoken sentences. Names like ChatGPT, GitHub and LinkedIn count as specifics
+  in every score (hashtags don't), and a name can be a hook's payload. The
+  Reveal (#24) is no longer marked down for opening "This is the new". A
+  reel's payoff lands before the halfway mark, as `hooks.json` says, and the
+  weekly plan uses your own posting-time numbers when you have them and builds
+  around posts that already have a date.
+
 ## Credit
 
-Made by Jake Schincariol, [opusjake.ai](https://opusjake.ai).
+Made by Jake Schincariol, [opusjake.ai](https://opusjake.ai). The original is
+[github.com/Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill).
+This copy is kept by Maverick Maltin ([@mavgpt](https://www.instagram.com/mavgpt/)).
+Not affiliated with Instagram or Meta.
 
-Sibling repo, same idea for a different platform:
-[linkedin-agent-skill](https://github.com/Jakeschincariol/linkedin-agent-skill).
+Sibling repo, same idea for LinkedIn:
+[linkedin-agent-skill](https://github.com/maverickmaltin/linkedin-agent-skill).
 
 ## License
 
-MIT. Take it, change it, ship it.
+MIT, Jake's license, kept as is. Take it, change it, ship it.
