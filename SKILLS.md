@@ -1,6 +1,6 @@
 # Installed Claude Skills
 
-This repository has **3011 Claude skills** installed under the `skills/` directory, collected from 106 source repositories plus 5 uploaded skill packs.
+This repository has **3012 Claude skills** installed under the `skills/` directory, collected from 106 source repositories plus 5 uploaded skill packs.
 
 Each skill is stored under `skills/<owner>_<repo>/...`, preserving its origin path.
 
@@ -118,7 +118,7 @@ Each skill is stored under `skills/<owner>_<repo>/...`, preserving its origin pa
 | 106 | [supabase/agent-skills](https://github.com/supabase/agent-skills) | 2 |
 | 107 | [trailofbits/skills](https://github.com/trailofbits/skills) | 99 |
 | 108 | [nigelguy007/ops](https://github.com/nigelguy007/ops) | 1 |
-| 109 | [nigelguy007/agent-kit](skills/nigelguy007_agent-kit/) | 2 |
+| 109 | [nigelguy007/agent-kit](skills/nigelguy007_agent-kit/) | 3 |
 | 110 | [Jakeschincariol/founder-skill](https://github.com/Jakeschincariol/founder-skill) | 11 |
 | 111 | [maverickmaltin/instagram-agent-skill](https://github.com/maverickmaltin/instagram-agent-skill) | 13 |
 
@@ -139,7 +139,7 @@ Each skill is stored under `skills/<owner>_<repo>/...`, preserving its origin pa
 
 - **Google Drive folders** (3 links in the request) — cloud storage, not git repositories; cannot be installed as Claude skills.
 
-## All installed skills (3011)
+## All installed skills (3012)
 
 | Skill | Source repo | Description | Trigger |
 |-------|-------------|-------------|---------|
@@ -2647,6 +2647,7 @@ Each skill is stored under `skills/<owner>_<repo>/...`, preserving its origin pa
 | `youtube-clipper` | nexu-io/open-design | YouTube clip generation and editing with automated workflows — pull source video, slice highlights, add captions, and export. | Model-invoked automatically when a request matches the skill's description. |
 | `prompt-master` | nidhinjs/prompt-master | Generates optimized prompts for AI tools. Activates only when the user explicitly asks to write, fix, improve, or adapt a prompt for a specific AI tool (LLM, Cursor, Midjourney, image AI, video AI, coding agents, etc.). Does not activate… | Activates only when the user explicitly asks to write, fix, improve, or adapt a prompt for a specific AI tool (LLM, Cursor, Midjourney, image AI, video AI, coding agents, etc. |
 | `competitor-watch` | nigelguy007/agent-kit | Monitor public competitor web pages (pricing, plans, features, homepage) on a schedule, keep dated snapshots, and write a change digest that keeps what actually changed (quoted before and after) separate from what it might mean. Ignores… | Use when the user says "watch my competitors", "did competitor X change their pricing", "competitor monitoring", "weekly competitor report", or wants to track… |
+| `ig-competitor-research` | nigelguy007/agent-kit | Scrape the last week of posts from named Instagram competitors with Apify, pick each account's top 3, break down every pick (hook, format, transcript, why it likely worked) and build one HTML report with likes, comments and breakout… | Use when the user says "run ig research on these accounts", "research my Instagram competitors", "ig competitor research", "what did my competitors post this… |
 | `kb-support-agent` | nigelguy007/agent-kit | Answer customer support questions only from a folder of approved documents, cite the document used, and hand off to a human when the answer is missing or the case is sensitive (refund disputes, chargebacks, hacked accounts, legal, safety,… | Use when the user says "answer this customer", "support reply from our docs", "build a support bot", "test our FAQ/knowledge base", or pastes a customer… |
 | `book-studio-chat` | nigelguy007/book-studio | Write a nonfiction book step by step in claude.ai chat - market-tested idea, outline from messy notes, title and cover prompts, chapters in the author's… | Use when the user says "write a book", "help with my book", "turn my notes into a book", "next book step", "write chapter N", or names any step (outline, title, cover, edit, launch). |
 | `write-book` | nigelguy007/book-studio | Orchestrate a nonfiction book from idea (or messy notes) to a KDP launch plan using the book-studio subagents - market research, outline, title and cover, chapter drafting in the author's voice, developmental edit, illustration prompts,… | Use when the user says "write a book", "help me write my book", "turn my notes into a book", "book from my voice notes", "/write-book", or wants to run any… |
