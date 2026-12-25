@@ -7,7 +7,12 @@
 
 - `references/frames/` and `references/sheets/` are left out. They are frames from another creator's videos, which the
   MIT licence does not cover. To compare against them privately, clone the upstream repository.
-- `SKILL.md` and the skill's `README.md` say so where they mentioned those folders. Nothing else is changed.
+- `SKILL.md` and the skill's `README.md` say so where they mentioned those folders.
+- `templates/audio/mix.py`: cached stems are keyed on the timeline, the synthesis code and the voice loudness, so a timing
+  or voice change no longer reuses old sound.
+- `templates/scripts/bridge-stills.mjs`: the browser path was fixed to Chrome on Windows. Set `REMOTION_BROWSER` to use a
+  specific browser; otherwise Remotion uses its own.
+- `templates/scripts/short_qa.py`: a freeze that lasts to the final frame is now reported.
 
 ## What you have to supply
 

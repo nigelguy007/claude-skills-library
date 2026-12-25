@@ -3,6 +3,7 @@
 # own 4x-oversampled look-ahead limiter for <= -1 dBTP, exactly 67.500 s / 48 kHz / stereo / 24-bit.
 # Writes mix.wav + stem_voice/music/sfx.wav (at mix gain, pre-limiter), cues.md (every SFX event, music map,
 # loudness report). Rendered stems are cached in _cache/ so a crash never costs a full re-render.
+import hashlib
 import os
 import sys
 import time
@@ -45,9 +46,19 @@ def log(*a):
     print(f"[{time.strftime('%H:%M:%S')}]", *a, flush=True)
 
 
-def cached(name, fn):
+def stem_key(*inputs):
+    # The stems depend on the timeline and synthesis modules plus `inputs`, so a change to any of them must miss the cache.
+    # mix.py is left out: gain and ducking changes are applied after the cached stems.
+    h = hashlib.sha256(repr(inputs).encode())
+    for mod in ("timeline", "dsp", "instruments", "music", "sfx", "sfx_gen"):
+        with open(os.path.join(HERE, mod + ".py"), "rb") as f:
+            h.update(f.read())
+    return h.hexdigest()[:12]
+
+
+def cached(name, fn, *inputs):
     os.makedirs(CACHE, exist_ok=True)
-    p = os.path.join(CACHE, name + ".npy")
+    p = os.path.join(CACHE, f"{name}_{stem_key(*inputs)}.npy")
     if os.path.exists(p):
         log("cache hit", name)
         return np.load(p).astype(np.float64)
@@ -235,7 +246,7 @@ def main():
         out, C = sfx.render(v_ref)
         C_holder["C"] = C
         return out
-    s_st = cached("sfx", _s)
+    s_st = cached("sfx", _s, round(float(v_ref), 3))   # effect levels follow the voice loudness
     if "C" not in C_holder:                      # cache hit: rebuild the cue list (levels are deterministic)
         C_holder["C"] = sfx.cues()
         for c in C_holder["C"]:
