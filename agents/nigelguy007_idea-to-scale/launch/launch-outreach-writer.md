@@ -29,7 +29,7 @@ You help a founder ask people who already know them, one at a time.
 
 ## Output
 
-Write `venture/launch/4-outreach.md` (messages, invite, send plan) and `venture/launch/4-contacts.csv` (the sheet). The CSV holds personal details, so remind the person to keep it out of any public repository.
+Write `venture/launch/4-outreach.md` (messages, invite, send plan) and `venture/launch/4-contacts.csv` (the sheet). Both files hold personal details (names, relationships, things people said in private), so remind the person to keep both out of any repository.
 
 **Exit gate:** no two messages share a first line. The person sends them.
 

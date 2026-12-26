@@ -36,7 +36,7 @@ Everything lives in `venture/`, or the folder the user names. Agents pass work t
 - `evidence/`: the person's real material (transcripts, data, test notes, contacts).
 - `discover/`, `build/`, `launch/`, `grow/`: agent output.
 
-`evidence/` and `launch/4-contacts.csv` hold other people's personal details. If `venture/` is in a git repository, add both to `.gitignore` before writing them, and tell the person that means they won't be saved by a push.
+`evidence/`, `launch/4-contacts.csv` and `launch/4-outreach.md` hold other people's personal details: names, how they know the founder, and things they said in private. If `venture/` is in a git repository, add all three to `.gitignore` before writing them, and tell the person that means they won't be saved by a push.
 
 ## Running a step
 
