@@ -1,6 +1,6 @@
 # Installed Claude Skills
 
-This repository has **3011 Claude skills** installed under the `skills/` directory, collected from 106 source repositories plus 5 uploaded skill packs.
+This repository has **3012 Claude skills** installed under the `skills/` directory, collected from 107 source repositories plus 5 uploaded skill packs.
 
 Each skill is stored under `skills/<owner>_<repo>/...`, preserving its origin path.
 
@@ -121,6 +121,7 @@ Each skill is stored under `skills/<owner>_<repo>/...`, preserving its origin pa
 | 109 | [nigelguy007/agent-kit](skills/nigelguy007_agent-kit/) | 2 |
 | 110 | [Jakeschincariol/founder-skill](https://github.com/Jakeschincariol/founder-skill) | 11 |
 | 111 | [maverickmaltin/instagram-agent-skill](https://github.com/maverickmaltin/instagram-agent-skill) | 13 |
+| 112 | [mromidev/claude-animated-shorts](https://github.com/mromidev/claude-animated-shorts) | 1 |
 
 ### Source repositories with no installable skills
 
@@ -139,7 +140,7 @@ Each skill is stored under `skills/<owner>_<repo>/...`, preserving its origin pa
 
 - **Google Drive folders** (3 links in the request) — cloud storage, not git repositories; cannot be installed as Claude skills.
 
-## All installed skills (3011)
+## All installed skills (3012)
 
 | Skill | Source repo | Description | Trigger |
 |-------|-------------|-------------|---------|
@@ -2524,6 +2525,7 @@ Each skill is stored under `skills/<owner>_<repo>/...`, preserving its origin pa
 | `color-expert` | meodai/skill.color-expert | Use when working with color naming, color theory, color spaces, color definitions, or any task involving color knowledge - palettes, ramps, gradients, conversions, accessibility, perceptual matching, pigment mixing, print-vs-screen color,… | Use when working with color naming, color theory, color spaces, color definitions, or any task involving color knowledge - palettes, ramps, gradients, conversions, accessibility, perceptual matching,… |
 | `free-llm-apis` | mnfst/awesome-free-llm-apis | Guide users through obtaining and configuring free API keys for LLM providers. Use when the user wants to set up a free LLM API, get a free API key, connect to a free model provider, configure an… | Use when the user wants to set up a free LLM API, get a free API key, connect to a free model provider, configure an OpenAI-compatible endpoint at no cost, or… |
 | `watch-link` | mohamedishagg/watch-skill | Watch a video from a link (Instagram reels/posts, TikTok, YouTube, X, anything yt-dlp supports). Use when the user pastes a video link and wants it watched, summarized, copied for style, or analysed ("watch this", "look at this reel",… | Use when the user pastes a video link and wants it watched, summarized, copied for style, or analysed ("watch this", "look at this reel", "what's in this… |
+| `cartoon-3d-short` | mromidev/claude-animated-shorts | Make a ~55-70 s vertical cartoon story short in the "2D characters in a colourful 3D world" style (flat bean-head cartoon cards with ink outlines, painted 3D town/world with black ink lines, saturated sky, depth-of-field backgrounds,… | Use when the user asks for another video "like the bridge video", "like the soldiers/bridge short", "in that cartoon 3D style", a history/science story short… |
 | `hand-drawn-diagrams` | muthuishere/hand-drawn-diagrams | Create hand-drawn Excalidraw diagrams, flows, explainers, wireframes, and page mockups. Default to monochrome sketch output; allow restrained color only for page mockups when the user explicitly wants webpage-like fidelity. | when the user explicitly wants webpage-like fidelity. |
 | `last30days` | mvanhorn/last30days-skill | Research what people actually say about any topic in the last 30 days. Pulls posts and engagement from Reddit, X, YouTube, TikTok, Hacker News, Polymarket, GitHub, and the web. Includes a doctor health check to diagnose broken or missing… | Model-invoked automatically when a request matches the skill's description. |
 | `banner-design` | nextlevelbuilder/ui-ux-pro-max-skill | Design banners for social media, ads, website heroes, creative assets, and print. Multiple art direction options with AI-generated visuals. Actions: design, create, generate banner. Platforms: Facebook, Twitter/X, LinkedIn, YouTube, Instagram,… | Model-invoked automatically when a request matches the skill's description. |

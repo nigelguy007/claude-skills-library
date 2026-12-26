@@ -1,0 +1,7 @@
+{
+  "source_url": "https://github.com/mromidev/claude-animated-shorts",
+  "source_commit": "e3b817b6afc6cd413466d43f11ba31209e034bbf",
+  "vendored_at": "2026-12-25T00:00:00Z",
+  "security_scan": "clean (0 HIGH, 0 INFO)",
+  "notes": "Upstream tree at that commit under cartoon-3d-short/, without references/frames and references/sheets (another creator's video frames, not covered by the MIT licence). SKILL.md and README.md are adjusted to match, and three small bugs are fixed in templates/ (mix.py, bridge-stills.mjs, short_qa.py). See README.md in this folder."
+}
