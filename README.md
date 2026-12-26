@@ -81,6 +81,8 @@ It also runs [`scripts/setup_coverage.sh`](scripts/setup_coverage.sh), which pip
 
 [`agents/nigelguy007_book-studio/`](agents/nigelguy007_book-studio/) adds 8 book-writing agents (idea → outline → chapters → edits → KDP launch), run by the `/write-book` skill. Install them with `./install.sh --agents --source nigelguy007_book-studio`.
 
+[`agents/nigelguy007_idea-to-scale/`](agents/nigelguy007_idea-to-scale/) adds 27 agents that take a product from idea to scale (discover → build → 3-day launch sprint → grow), run by the `/idea-to-scale` skill. Install them with `./install.sh --agents --source nigelguy007_idea-to-scale`, or only the launch sprint with `--division launch` added.
+
 They are **not** installed by default. Every installed agent's description goes into every Claude Code session, so 282 of them cost context and make Claude pick the wrong one more often. Install only the divisions you use:
 
 ```bash

@@ -1,6 +1,6 @@
 # Installed Claude Skills
 
-This repository has **3011 Claude skills** installed under the `skills/` directory, collected from 106 source repositories plus 5 uploaded skill packs.
+This repository has **3012 Claude skills** installed under the `skills/` directory, collected from 107 source repositories plus 5 uploaded skill packs.
 
 Each skill is stored under `skills/<owner>_<repo>/...`, preserving its origin path.
 
@@ -121,6 +121,7 @@ Each skill is stored under `skills/<owner>_<repo>/...`, preserving its origin pa
 | 109 | [nigelguy007/agent-kit](skills/nigelguy007_agent-kit/) | 2 |
 | 110 | [Jakeschincariol/founder-skill](https://github.com/Jakeschincariol/founder-skill) | 11 |
 | 111 | [maverickmaltin/instagram-agent-skill](https://github.com/maverickmaltin/instagram-agent-skill) | 13 |
+| 112 | [nigelguy007/idea-to-scale](skills/nigelguy007_idea-to-scale/) | 1 |
 
 ### Source repositories with no installable skills
 
@@ -139,7 +140,7 @@ Each skill is stored under `skills/<owner>_<repo>/...`, preserving its origin pa
 
 - **Google Drive folders** (3 links in the request) — cloud storage, not git repositories; cannot be installed as Claude skills.
 
-## All installed skills (3011)
+## All installed skills (3012)
 
 | Skill | Source repo | Description | Trigger |
 |-------|-------------|-------------|---------|
@@ -2650,6 +2651,7 @@ Each skill is stored under `skills/<owner>_<repo>/...`, preserving its origin pa
 | `kb-support-agent` | nigelguy007/agent-kit | Answer customer support questions only from a folder of approved documents, cite the document used, and hand off to a human when the answer is missing or the case is sensitive (refund disputes, chargebacks, hacked accounts, legal, safety,… | Use when the user says "answer this customer", "support reply from our docs", "build a support bot", "test our FAQ/knowledge base", or pastes a customer… |
 | `book-studio-chat` | nigelguy007/book-studio | Write a nonfiction book step by step in claude.ai chat - market-tested idea, outline from messy notes, title and cover prompts, chapters in the author's… | Use when the user says "write a book", "help with my book", "turn my notes into a book", "next book step", "write chapter N", or names any step (outline, title, cover, edit, launch). |
 | `write-book` | nigelguy007/book-studio | Orchestrate a nonfiction book from idea (or messy notes) to a KDP launch plan using the book-studio subagents - market research, outline, title and cover, chapter drafting in the author's voice, developmental edit, illustration prompts,… | Use when the user says "write a book", "help me write my book", "turn my notes into a book", "book from my voice notes", "/write-book", or wants to run any… |
+| `idea-to-scale` | nigelguy007/idea-to-scale | Orchestrate a product from idea to scale with 27 specialist subagents - discovery and a build, pivot or walk-away decision, MVP build and release, a 3-day launch sprint (video, outreach, posts, first-hour run sheet, results), and growth.… | Use when the user says "/idea-to-scale", "take my idea to launch", "validate my product idea", "run a launch sprint", "plan my launch in 3 days", "my launch… |
 | `sync-skill-sessions` | nigelguy007/ops | Push the latest claude-skills-library to every Claude Code session that is still live, so newly merged skills appear without opening each session by hand. Use after merging skills to the library's main branch, or when asked to "update… | Model-invoked automatically when a request matches the skill's description. |
 | `product-gap-finder` | nigelguy007/reverseengineeranything | Find a product's real gaps from user evidence - Trustpilot and G2 low-star reviews, Reddit threads, YouTube comments, independent reviews and a last30days social sweep - then rank them by severity with concrete fixes and a priority order.… | Use when the user asks "where could <product> be better", "what do users complain about in <product>", "identify gaps in this app", "check reddit for… |
 | `reverse-engineer-website` | nigelguy007/reverseengineeranything | Reverse-engineer a SaaS product or website from its public surface only - product and feature inventory, pricing, vendor and tech stack (from response headers, the app's Content-Security-Policy and its client route manifest), inferred… | Use when the user says "reverse engineer <url>", "how is <site> built", "what's <product>'s tech stack", "teardown of <company>", or wants to know what it… |
