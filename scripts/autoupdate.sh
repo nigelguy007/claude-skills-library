@@ -13,6 +13,7 @@
 # Environment:
 #   SKILLS_AUTOUPDATE=0                 turn it off
 #   SKILLS_AUTOUPDATE_INTERVAL=3600     seconds between checks (default 1 hour)
+#   SKIP_NEWSKILLS=1                    leave newskills2026 out
 #
 # Safety: it only fast-forwards. A checkout with local edits or local commits
 # is left alone and the reason is logged.
@@ -57,6 +58,8 @@ update() {
   before=$(git rev-parse HEAD)
   if [ "$before" = "$(git rev-parse FETCH_HEAD)" ]; then
     echo "up to date at ${before:0:8}"
+    # Repairs machines where an older version of this hook displaced them.
+    bash "$REPO/scripts/setup_newskills.sh" --repair
     return 0
   fi
   if ! git merge --quiet --ff-only FETCH_HEAD; then
@@ -65,6 +68,7 @@ update() {
   fi
   echo "updated ${before:0:8} -> $(git rev-parse --short HEAD); reinstalling skills"
   python3 "$REPO/install_global_skills.py" | tail -3
+  bash "$REPO/scripts/setup_newskills.sh" --reapply
   python3 "$REPO/scripts/install_autoupdate_hook.py"
 }
 
