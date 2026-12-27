@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's working in the niche</title>
+<style>
+:root{--bg:#0b0a10;--card:#15141c;--line:#292735;--ink:#f3f1f7;--soft:#b7b3c4;--mute:#908ba1;--pink:#ff6b93;--red:#ff7a6b;--amber:#f0ae62}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+main{max-width:940px;margin:0 auto;padding:48px 20px 80px}
+h1{font-size:34px;line-height:1.15;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h2{font-size:19px;margin:0 0 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;overflow-wrap:anywhere}
+h3{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin:18px 0 6px;font-weight:600}
+p{margin:0;color:var(--soft);overflow-wrap:anywhere}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute);font-size:14px;margin-bottom:28px}
+.pattern,.why{background:#23131d;border:1px solid #4a2436;border-radius:12px;padding:18px 20px}
+.pattern{margin-bottom:28px}
+.pattern h3,.why h3{color:var(--pink);margin-top:0}
+.pattern p,.why p{color:var(--ink);white-space:pre-line}
+.card{position:relative;display:grid;grid-template-columns:270px minmax(0,1fr);gap:26px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px}
+.rank{position:absolute;z-index:2;top:32px;left:32px;background:#000c;border-radius:8px;padding:3px 9px;font-weight:700;font-size:14px}
+.media{position:relative;border-radius:12px;overflow:hidden;background:#000}
+.media.empty{aspect-ratio:9/16;display:grid;place-items:center;color:var(--mute)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track img{flex:0 0 100%;width:100%;aspect-ratio:9/16;object-fit:contain;scroll-snap-align:start}
+.card[data-kind=still] .track img{aspect-ratio:4/5}
+.count{position:absolute;top:10px;right:10px;background:#000c;border-radius:99px;padding:2px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+.nav{position:absolute;top:50%;translate:0 -50%;width:40px;height:40px;border:0;border-radius:50%;background:#000a;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.prev{left:6px}.next{right:6px}
+.nav:disabled{opacity:.25;cursor:default}
+.view{display:block;text-align:center;margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font-size:14px}
+.view:hover{border-color:var(--mute)}
+.kind{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--pink);border:1px solid #4a2436;border-radius:6px;padding:2px 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.like{color:var(--pink)}
+.hot{color:var(--red);border-color:#7a2f2c;background:#331618;font-weight:600}
+.hook{font-size:19px;line-height:1.35;font-weight:600;color:var(--ink)}
+.tag{display:inline-block;color:var(--amber);background:#2b2118;border:1px solid #5b4326;border-radius:8px;padding:4px 12px;font-weight:600}
+details{margin:18px 0;border:1px solid var(--line);border-radius:10px;padding:0 14px}
+summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:14px;color:var(--soft)}
+details[open]>p{padding-bottom:14px;white-space:pre-line}
+.copy{border:0;border-radius:7px;background:#35202b;color:var(--pink);font:600 13px/1 inherit;padding:9px 12px;cursor:pointer}
+.why{margin-top:18px}
+.muted{margin:18px 0;color:var(--mute)}
+.problem{color:var(--amber);margin-top:16px}
+footer{color:var(--mute);font-size:14px;margin-top:32px}
+:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+@media(max-width:720px){main{padding:28px 14px 60px}h1{font-size:28px}.card{grid-template-columns:minmax(0,1fr);padding:14px}.rank{top:24px;left:24px}.left{max-width:340px;width:100%;margin:0 auto}}
+</style>
+</head>
+<body>
+<main>
+<h1>What's working in the niche</h1>
+<div class="facts">{{FACTS}}</div>
+{{PATTERN}}
+{{CARDS}}
+<footer>These posts already performed well. The report shows what they have in common. It does not predict what will go viral next.</footer>
+</main>
+<script>
+document.querySelectorAll('.media').forEach(function (media) {
+  var track = media.querySelector('.track'), next = media.querySelector('.next');
+  if (!next) return;
+  var prev = media.querySelector('.prev'), count = media.querySelector('.count'), total = track.children.length;
+  function index() { return Math.round(track.scrollLeft / track.clientWidth); }
+  function update() {
+    var i = index();
+    count.textContent = (i + 1) + ' / ' + total;
+    prev.disabled = i === 0;
+    next.disabled = i === total - 1;
+  }
+  function go(step) { track.scrollTo({ left: (index() + step) * track.clientWidth }); }
+  prev.addEventListener('click', function () { go(-1); });
+  next.addEventListener('click', function () { go(1); });
+  track.addEventListener('scroll', update, { passive: true });
+  update();
+});
+document.querySelectorAll('.copy').forEach(function (button) {
+  button.addEventListener('click', function (event) {
+    event.preventDefault();
+    var details = button.closest('details'), words = details.querySelector('p');
+    function done(message) { button.textContent = message; setTimeout(function () { button.textContent = 'Copy'; }, 1500); }
+    function selectText() { details.open = true; getSelection().selectAllChildren(words); done('Selected'); }
+    if (!navigator.clipboard) return selectText();
+    navigator.clipboard.writeText(words.textContent).then(function () { done('Copied'); }, selectText);
+  });
+});
+</script>
+</body>
+</html>
