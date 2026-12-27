@@ -1,6 +1,6 @@
 # Installed Claude Skills
 
-This repository has **3011 Claude skills** installed under the `skills/` directory, collected from 106 source repositories plus 5 uploaded skill packs.
+This repository has **3012 Claude skills** installed under the `skills/` directory, collected from 107 source repositories plus 5 uploaded skill packs.
 
 Each skill is stored under `skills/<owner>_<repo>/...`, preserving its origin path.
 
@@ -121,6 +121,7 @@ Each skill is stored under `skills/<owner>_<repo>/...`, preserving its origin pa
 | 109 | [nigelguy007/agent-kit](skills/nigelguy007_agent-kit/) | 2 |
 | 110 | [Jakeschincariol/founder-skill](https://github.com/Jakeschincariol/founder-skill) | 11 |
 | 111 | [maverickmaltin/instagram-agent-skill](https://github.com/maverickmaltin/instagram-agent-skill) | 13 |
+| 112 | [takiw3/hermes-seo-aeo-agent](https://github.com/takiw3/hermes-seo-aeo-agent) | 1 |
 
 ### Source repositories with no installable skills
 
@@ -139,7 +140,7 @@ Each skill is stored under `skills/<owner>_<repo>/...`, preserving its origin pa
 
 - **Google Drive folders** (3 links in the request) — cloud storage, not git repositories; cannot be installed as Claude skills.
 
-## All installed skills (3011)
+## All installed skills (3012)
 
 | Skill | Source repo | Description | Trigger |
 |-------|-------------|-------------|---------|
@@ -2879,6 +2880,7 @@ Each skill is stored under `skills/<owner>_<repo>/...`, preserving its origin pa
 | `linkedin-thread-monitor` | sergebulaev/linkedin-skills | Track which of your LinkedIn comments earned author replies. Flags the 6-24h warm-reply window where thread momentum peaks, classifies threads as hot/warm/cool/dormant, and routes warm ones to linkedin-reply-handler for follow-up drafts.… | Triggers on "what threads need follow-up", "author replied", "monitor my comments". |
 | `supabase` | supabase/agent-skills | Use when doing ANY task involving Supabase. Triggers: Supabase products (Database, Auth, Edge Functions, Realtime, Storage, Vectors, Cron, Queues); client libraries and SSR integrations (supabase-js, @supabase/ssr) in Next.js, React,… | Use when doing ANY task involving Supabase. |
 | `supabase-postgres-best-practices` | supabase/agent-skills | Postgres best practices maintained by Supabase, for Postgres running anywhere. Load this skill BEFORE writing or changing anything that lives in a Postgres database: creating or altering tables and columns (including choosing column… | Model-invoked automatically when a request matches the skill's description. |
+| `seo-aeo` | takiw3/hermes-seo-aeo-agent | Organic search and AI-answer (SEO, AEO, GEO) specialist with 23 evidence-first modules. Use for a whole search programme or a full SEO/AEO run on a website, or for any one of its parts - search onboarding and strategy, site audits,… | Use for a whole search programme or a full SEO/AEO run on a website, or for any one of its parts - search onboarding and strategy, site audits, technical SEO,… |
 | `notebooklm` | teng-lin/notebooklm-py | Complete API for Google NotebookLM - full programmatic access including features not in the web UI. Create notebooks, add sources, generate all artifact types, download in multiple formats. Activates on explicit /notebooklm or intent like… | Model-invoked automatically when a request matches the skill's description. |
 | `babysit` | thedotmack/claude-mem | Watch a pull request or review cycle until it is ready to merge. Use when asked to babysit, monitor, or keep checking PR comments, reviews, and CI until all actionable issues are resolved. | Use when asked to babysit, monitor, or keep checking PR comments, reviews, and CI until all actionable issues are resolved. |
 | `design-is` | thedotmack/claude-mem | Audit a design against Dieter Rams' ten "Good design is..." principles, then hand off a /make-plan prompt for one of three outcomes — new design, refine design, or redesign. Use when the user says… | Use when the user says "audit this design", "design review", "check this UI against Rams", "is this UI good", "critique this design", "design audit", or asks… |
