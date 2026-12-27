@@ -1,0 +1,7 @@
+{
+  "source_url": "https://github.com/takiw3/hermes-seo-aeo-agent",
+  "source_commit": "8e237646de0a4781682e3c190f7c91570dd3da60",
+  "vendored_at": "2026-12-27T00:00:00Z",
+  "security_scan": "clean (0 HIGH, 0 INFO)",
+  "notes": "seo-aeo/pack/ is upstream's skills/, references/, templates/, SOUL.md and LICENSE, byte for byte. seo-aeo/SKILL.md and seo-aeo/scripts/run_ledger.py are ours: they route to the 23 modules and adapt them from Hermes to Claude Code. Left out: Hermes profile config, docs, evals, tests and the Hermes installer checks."
+}
