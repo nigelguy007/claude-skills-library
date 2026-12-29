@@ -1,6 +1,6 @@
 # Installed Claude Skills
 
-This repository has **3012 Claude skills** installed under the `skills/` directory, collected from 107 source repositories plus 5 uploaded skill packs.
+This repository has **3017 Claude skills** installed under the `skills/` directory, collected from 108 source repositories plus 5 uploaded skill packs.
 
 Each skill is stored under `skills/<owner>_<repo>/...`, preserving its origin path.
 
@@ -122,6 +122,7 @@ Each skill is stored under `skills/<owner>_<repo>/...`, preserving its origin pa
 | 110 | [Jakeschincariol/founder-skill](https://github.com/Jakeschincariol/founder-skill) | 11 |
 | 111 | [maverickmaltin/instagram-agent-skill](https://github.com/maverickmaltin/instagram-agent-skill) | 13 |
 | 112 | [takiw3/hermes-seo-aeo-agent](https://github.com/takiw3/hermes-seo-aeo-agent) | 1 |
+| 113 | [nigelguy007/weekly](https://github.com/nigelguy007/weekly) | 5 |
 
 ### Source repositories with no installable skills
 
@@ -140,7 +141,7 @@ Each skill is stored under `skills/<owner>_<repo>/...`, preserving its origin pa
 
 - **Google Drive folders** (3 links in the request) — cloud storage, not git repositories; cannot be installed as Claude skills.
 
-## All installed skills (3012)
+## All installed skills (3017)
 
 | Skill | Source repo | Description | Trigger |
 |-------|-------------|-------------|---------|
@@ -2661,6 +2662,11 @@ Each skill is stored under `skills/<owner>_<repo>/...`, preserving its origin pa
 | `selfhost-pipecat-receptionist` | nigelguy007/selfhost-client-stack | Build and deploy a phone-answering AI receptionist for a trades business (plumber, electrician, HVAC) with Pipecat + Twilio - answers calls, captures job details, books or takes messages, texts the owner. Use when the user says "AI… | Use when the user says "AI receptionist", "answer missed calls", "voice agent for a plumber", "Pipecat phone bot", or "deploy Pipecat for a client". |
 | `selfhost-plane-pm` | nigelguy007/selfhost-client-stack | Self-host Plane Community Edition as a flat-cost replacement for Jira/Asana/Monday for a 10-30 person team - edition choice (Community vs Commercial Free seat cap), Docker deploy, SMTP, import, upgrades. Use when the user says "Plane",… | Use when the user says "Plane", "self-hosted Jira alternative", "project management without per-seat fees", or "deploy Plane for a client". |
 | `selfhost-vps-base` | nigelguy007/selfhost-client-stack | Prepare a client VPS for a managed self-hosted app (Pipecat, Dify, NocoDB, Listmonk, Plane) - Docker, firewall, Caddy HTTPS reverse proxy, off-server backups, uptime monitoring and an update routine. Use before any selfhost-* deploy… | Model-invoked automatically when a request matches the skill's description. |
+| `branded-document` | nigelguy007/weekly | Puts The Disruptive AI Enabler logo, fonts and colours on a finished Word document such as minutes, a report, a proposal or an invoice, and exports a matching PDF. Use when the user says "add my branding", "put my logo on this" or "brand… | Use when the user says "add my branding", "put my logo on this" or "brand the minutes". |
+| `decision-sweep` | nigelguy007/weekly | Lists the user's Claude Code sessions and scheduled tasks that are stopped waiting for them, and turns each into one short question they can answer in a word. Use when the user says "what's waiting on me", "what have I left open" or… | Use when the user says "what's waiting on me", "what have I left open" or "clear my blocked sessions". |
+| `document-sweep` | nigelguy007/weekly | Finds every mention of a word, name or phrase across a set of Word, PowerPoint, Excel, PDF and text files, removes or replaces it, then proves none are left. Use when the user says "remove X from this deck", "check it's not mentioned in… | Use when the user says "remove X from this deck", "check it's not mentioned in any other document" or "replace the old name everywhere". |
+| `outreach-draft` | nigelguy007/weekly | Writes one short personal message (LinkedIn, InMail or email) from the user to one specific person, given by name or job title, whom they want to meet or work with, after looking up what that person is trying to achieve. Use when the user… | Use when the user says "write a message to [person]", "write to them so they'll meet me" or "help me get a meeting with". |
+| `skill-intake` | nigelguy007/weekly | Decides whether a skill, plugin or agent repo is worth adding to claude-skills-library, by checking it for risky code and comparing it with what is already installed. Use before any skill install, or when the user says "is this skill pack… | Model-invoked automatically when a request matches the skill's description. |
 | `hallmark` | nutlope/hallmark | Design skill for websites and new pages that look designed, not generated. Use when the user asks to build or design something new, or names Hallmark. Never use it on an existing design unless the user names Hallmark, as in `/hallmark… | Use when the user asks to build or design something new, or names Hallmark. |
 | `brainstorming` | obra/superpowers | You MUST use this before any creative work - creating features, building components, adding functionality, or modifying behavior. Explores user intent, requirements and design before implementation. | Model-invoked automatically when a request matches the skill's description. |
 | `dispatching-parallel-agents` | obra/superpowers | Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies | Model-invoked automatically when a request matches the skill's description. |
