@@ -1,0 +1,174 @@
+{
+  "target": "https://get-tau.com",
+  "operator": "Oria One Inc. (Delaware, US)",
+  "generated": "2026-12-30",
+  "build_observed": {
+    "vercel_deployment": "dpl_41fSauhKs7ZyjM9Ck3S9j8PHGVD8",
+    "next_build_id": "7Hz7aLmIFoZtIy3mps8ne",
+    "next_version": "15.5.23"
+  },
+  "method": "Public unauthenticated surface only: marketing HTML, response headers, robots.txt, sitemap, public static JS/CSS chunks, public DNS and certificate-transparency records, the documented no-auth MCP connector, and REA page/bundle analysis over a local headless browser. No robots-disallowed path was requested and no /api route was called directly.",
+  "pricing": {
+    "currency": "USD",
+    "trial": { "days": 5, "card_required": true, "daily_applications": 5, "searches": 3, "autopilot": true, "tailored_cv": true, "outreach": false },
+    "plans": [
+      { "key": "starter", "price_month": 49, "daily_applications": 5, "monthly_applications": 100, "searches": 1, "autopilot": false, "tailored_cv": false, "outreach": false },
+      { "key": "pro", "price_month": 99, "daily_applications": 10, "monthly_applications": 300, "searches": 3, "autopilot": true, "tailored_cv": true, "outreach": false, "recommended": true },
+      { "key": "max", "price_month": 199, "daily_applications": 15, "monthly_applications": null, "searches": 5, "autopilot": true, "tailored_cv": true, "outreach": true }
+    ],
+    "merchant_of_record": ["Link (by Stripe)", "Dodo Payments"],
+    "refunds": "None for partial periods except where law requires; merchant of record may refund under its own policy"
+  },
+  "features": [
+    {
+      "id": "cv-profile",
+      "name": "CV to structured profile",
+      "description": "Upload a PDF or DOCX (4 MB max); Tau parses it into an editable profile.",
+      "likely_implementation": "Multipart upload, parsed by Anthropic models",
+      "confidence": "high",
+      "evidence": ["privacy policy s5: Anthropic for 'parsing CVs and drafting application text'", "public /welcome chunk: uploadCv -> /api/welcome/cv"]
+    },
+    {
+      "id": "linkedin-import",
+      "name": "LinkedIn profile import by link or full name",
+      "description": "Paste a profile link or type a name; pick yourself from people with that name.",
+      "likely_implementation": "Apify people search and profile read, with daily caps",
+      "confidence": "high",
+      "evidence": ["privacy policy s5: Apify", "client error codes: disabled, cap, no_results, not_found, bad_input, failed", "routes named in bundle: /api/welcome/lookup, /linkedin, /prefetch, /pick"]
+    },
+    {
+      "id": "job-discovery",
+      "name": "Job discovery on LinkedIn",
+      "description": "Finds Easy Apply vacancies, hiring posts and hiring managers for the chosen roles.",
+      "likely_implementation": "Apify live LinkedIn search, falling back to an in-house job index",
+      "confidence": "high",
+      "evidence": ["client fallback reasons: not_approved, owner_cap, apify_cap, source_error", "copy: 'these matches come from Tau's own job index'"]
+    },
+    {
+      "id": "job-index",
+      "name": "In-house job index",
+      "description": "Weekly snapshot of about 94-100 large companies' boards, a 200-role AI-startup list for UK and Europe, and daily remote-board pulls.",
+      "likely_implementation": "Scheduled pulls from public ATS boards (Greenhouse URLs observed) and the Himalayas, Jobicy and Remote OK feeds",
+      "confidence": "high",
+      "evidence": ["MCP tools/list descriptions", "sample connector responses: snapshot_date 2026-12-28 (companies, startups) and 2026-12-30 (remote); 47 startups / 183 roles"]
+    },
+    {
+      "id": "fit-score",
+      "name": "Fit score",
+      "description": "0-100 match score per job; minimum-score bar drives Autopilot.",
+      "likely_implementation": "LLM scoring of job text against profile and preferences",
+      "confidence": "medium",
+      "evidence": ["preview card renders 'Match <score> of 100'", "status copy 'Scoring your best matches'"]
+    },
+    {
+      "id": "easy-apply-fill",
+      "name": "Easy Apply form filling and submission",
+      "description": "Fills forms from profile, questionnaire and saved answers; asks the user when unsure.",
+      "likely_implementation": "Browser automation in a GoLogin cloud profile that holds the user's LinkedIn session cookies",
+      "confidence": "medium",
+      "evidence": ["privacy policy s3 and s5: LinkedIn session cookies, GoLogin for connected browser profiles", "enums in bundle: work authorization, language level, education, salary currency"]
+    },
+    {
+      "id": "linkedin-connect",
+      "name": "LinkedIn connection through a hosted browser",
+      "description": "User signs in to LinkedIn inside a browser window Tau runs; Disconnect ends the session.",
+      "likely_implementation": "Remote browser streamed over WSS from connect.get-tau.com into an iframe",
+      "confidence": "medium",
+      "evidence": ["main site CSP frame-src https://connect.get-tau.com", "connect host CSP: connect-src 'self' wss://connect.get-tau.com; frame-ancestors get-tau.com and platform.get-tau.com"]
+    },
+    {
+      "id": "autopilot",
+      "name": "Autopilot (Pro, Max)",
+      "description": "Approves matches at or above the minimum score and applies within the daily limit.",
+      "likely_implementation": "Daily scheduler plus per-account rate limiter",
+      "confidence": "medium",
+      "evidence": ["plan definitions in public bundle", "copy: 'Tau searches every morning'"]
+    },
+    {
+      "id": "tailored-cv",
+      "name": "Tailored CV per application (Pro, Max)",
+      "description": "Reorders the CV for each job using only facts already in it.",
+      "likely_implementation": "Constrained Anthropic rewrite rendered to a file",
+      "confidence": "medium",
+      "evidence": ["plan definitions", "copy: 'Easy Apply needs a CV file'"]
+    },
+    {
+      "id": "outreach",
+      "name": "Messages to hiring managers (Max)",
+      "description": "Finds the hiring person and drafts a note the user approves.",
+      "likely_implementation": "Apify lookup, Anthropic draft, sent through the LinkedIn session",
+      "confidence": "medium",
+      "evidence": ["plan definitions", "terms s2 and s3"]
+    },
+    {
+      "id": "auth",
+      "name": "Passwordless sign-in",
+      "description": "Email one-time code; signing in creates the account.",
+      "likely_implementation": "Custom auth with a signed double-submit CSRF token (cookie oria_csrf, header x-csrf-token)",
+      "confidence": "high",
+      "evidence": ["root layout chunk", "routes named in bundle: /api/auth/request-code, /verify, /resend-code, /csrf"]
+    },
+    {
+      "id": "billing",
+      "name": "Subscription billing",
+      "description": "Trial then monthly plans, hosted checkout, billing portal.",
+      "likely_implementation": "Stripe Checkout and portal; Link or Dodo Payments as merchant of record by country",
+      "confidence": "high",
+      "evidence": ["CSP form-action hosts", "terms s4", "bundle: checkout({plan, returnTo:'/dashboard/jobs', from:'welcome'})"]
+    },
+    {
+      "id": "mcp-connector",
+      "name": "Tau connector for Claude and ChatGPT",
+      "description": "Nine read-only job-search and resume tools, no account or sign-in.",
+      "likely_implementation": "Stateless JSON-RPC routes on the same Vercel app (/mcp and /chatgpt/[edition]/mcp); deterministic tools with no LLM call",
+      "confidence": "high",
+      "evidence": ["/connectors page", "initialize and tools/list responses", "x-matched-path: /chatgpt/[edition]/mcp"]
+    },
+    {
+      "id": "visit-analytics",
+      "name": "First-party visit attribution",
+      "description": "One beacon per visit with landing path, UTM parameters and referrer host.",
+      "likely_implementation": "POST /api/visit from the root layout, skipped under Global Privacy Control; GA4 G-ZZC9LCHE2S alongside",
+      "confidence": "high",
+      "evidence": ["root layout chunk", "home HTML gtag snippet"]
+    }
+  ],
+  "claims_flagged": [
+    {
+      "claim": "60+ open roles match you / 15+ people likely hiring / 10+ hiring posts likely",
+      "where": "/welcome preview step, before the email gate",
+      "issue": "The three headline numbers are string literals in the client bundle and are rendered regardless of the search result. Only the people and posts cards are labelled as estimates.",
+      "severity": "high"
+    },
+    {
+      "claim": "5,000+ candidates are already applying on autopilot",
+      "where": "homepage",
+      "issue": "Unverified. First TLS certificate for the domain is dated 2026-08-28; Autopilot is limited to Pro and Max; one web search found no third-party coverage.",
+      "severity": "medium"
+    },
+    {
+      "claim": "Scans the whole LinkedIn",
+      "where": "homepage",
+      "issue": "The client has four fallback reasons that replace live LinkedIn search with an index of roughly 100 companies plus a 200-role startup list, including per-user and global daily caps.",
+      "severity": "medium"
+    },
+    {
+      "claim": "New offer - Stripe EUR 320,000 / Spotify EUR 160,000 / Airbnb EUR 135,000",
+      "where": "homepage hero",
+      "issue": "Labelled 'Illustrative examples, not Tau customers' in small text.",
+      "severity": "low"
+    },
+    {
+      "claim": "Tau limits exposure with at most 15 applications a day",
+      "where": "homepage FAQ, /linkedin-easy-apply-automation",
+      "issue": "Tau itself states it cannot measure how much this lowers the risk of LinkedIn restricting an account.",
+      "severity": "medium"
+    }
+  ],
+  "not_observed": [
+    "Anything behind sign-in: dashboard, job queue, questionnaire, settings, admin",
+    "The form-filling engine and how the GoLogin profiles are orchestrated",
+    "Server behaviour of any /api route, including /api/plan/mock",
+    "The streaming technology used on connect.get-tau.com"
+  ]
+}
