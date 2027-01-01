@@ -1,6 +1,6 @@
 # Installed Claude Skills
 
-This repository has **3012 Claude skills** installed under the `skills/` directory, collected from 107 source repositories plus 5 uploaded skill packs.
+This repository has **3013 Claude skills** installed under the `skills/` directory, collected from 107 source repositories plus 6 uploaded skill packs.
 
 Each skill is stored under `skills/<owner>_<repo>/...`, preserving its origin path.
 
@@ -122,6 +122,7 @@ Each skill is stored under `skills/<owner>_<repo>/...`, preserving its origin pa
 | 110 | [Jakeschincariol/founder-skill](https://github.com/Jakeschincariol/founder-skill) | 11 |
 | 111 | [maverickmaltin/instagram-agent-skill](https://github.com/maverickmaltin/instagram-agent-skill) | 13 |
 | 112 | [takiw3/hermes-seo-aeo-agent](https://github.com/takiw3/hermes-seo-aeo-agent) | 1 |
+| 113 | 10K Websites (uploaded zip) (`skills/uploads_10k-websites`) | 1 |
 
 ### Source repositories with no installable skills
 
@@ -140,7 +141,7 @@ Each skill is stored under `skills/<owner>_<repo>/...`, preserving its origin pa
 
 - **Google Drive folders** (3 links in the request) — cloud storage, not git repositories; cannot be installed as Claude skills.
 
-## All installed skills (3012)
+## All installed skills (3013)
 
 | Skill | Source repo | Description | Trigger |
 |-------|-------------|-------------|---------|
@@ -2993,6 +2994,7 @@ Each skill is stored under `skills/<owner>_<repo>/...`, preserving its origin pa
 | `autoresearch` | uditgoenka/autoresearch | Autonomous iteration loop: modify, verify, keep/discard against any metric | Model-invoked automatically when a request matches the skill's description. |
 | `autoresearch` | uditgoenka/autoresearch | Autonomous iteration loop: modify, verify, keep/discard against any metric | Model-invoked automatically when a request matches the skill's description. |
 | `autoresearch` | uditgoenka/autoresearch | Autonomous iteration loop: modify, verify, keep/discard against any metric | Model-invoked automatically when a request matches the skill's description. |
+| `10k-websites` | 10K Websites (uploaded zip) | Build and deploy a cinematic scroll-driven website for any business or idea. Use when the user asks to build a website, landing page, cinematic site, scroll site, one-page site, or hero-video site for any business, product, brand, place,… | Use when the user asks to build a website, landing page, cinematic site, scroll site, one-page site, or hero-video site for any business, product, brand,… |
 | `assumption-audit` | 21 strategy skills (uploaded zip) | Surfaces the unstated beliefs a strategy rests on, grades the evidence behind them, and pressure-tests the ones that would break the plan if wrong. | Model-invoked automatically when a request matches the skill's description. |
 | `business-case-builder` | 21 strategy skills (uploaded zip) | Builds a driver-based economic model for a decision, with NPV/IRR, sensitivities, and the conditions required for the case to hold, fully exposed. | Model-invoked automatically when a request matches the skill's description. |
 | `competitive-intel` | 21 strategy skills (uploaded zip) | Models rival capabilities and structural incentives to predict competitors' most likely next moves, and pre-commits your response before they act. | Model-invoked automatically when a request matches the skill's description. |
