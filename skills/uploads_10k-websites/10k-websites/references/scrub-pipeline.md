@@ -280,24 +280,39 @@ Tune the peak alpha per band against that band's actual frames. The proven range
 The procedure, concretely:
 
 1. Convert each band's range to video time (`time = progress * duration`) and extract three or four frames across it with ffmpeg: `ffmpeg -ss <t> -i assets/hero-scrub.mp4 -frames:v 1 review/band2-a.png`.
-2. For each frame, composite the band's scrim at its peak alpha over the text zone and find the worst pixel. For light text that is the lightest surviving pixel. This snippet does the whole step:
+2. For each frame, composite the band's scrim over the text zone, fading outwards exactly as its CSS does, and find the worst pixel. For light text that is the lightest surviving pixel. This snippet does the whole step:
 
 ```js
-// auditFrame('audit/band2-a.png', {x:420,y:300,w:600,h:200}, 0.66, [244,242,236])
-// zone is the text's pixel box in the frame, alpha is the band scrim's peak, textColor is RGB
-async function auditFrame(src, zone, scrimAlpha, textColor) {
+// auditFrame('audit/band2-a.png', {x:420,y:300,w:600,h:200}, SCRIM, [244,242,236])
+// zone is the text's pixel box in the frame, scrim is the band's ::before, textColor is RGB.
+// If the page crops the video (object-fit: cover), pass the part of the frame that shows as view.
+// Copy these numbers from the band's own CSS: where the ellipse is centered, its size, its inset and its color stops.
+// strength is the ::before opacity at this frame's moment, .25 + .75 * k. It is 1 only when --k is 1.
+const SCRIM = {cx:.5, cy:.5, rx:.74, ry:.62, inset:.04, strength:1, stops:[[0,.66],[.46,.44],[.76,0]]};
+async function auditFrame(src, zone, scrim, textColor, view) {
   const img = await createImageBitmap(await (await fetch(src)).blob());
   const c = new OffscreenCanvas(img.width, img.height).getContext('2d');
   c.drawImage(img, 0, 0);
-  const d = c.getImageData(zone.x, zone.y, zone.w, zone.h).data;
+  const {data: d, width: across} = c.getImageData(zone.x, zone.y, zone.w, zone.h);
   const lum = ([r, g, b]) => {
     const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
     return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
   };
-  const scrim = [5, 5, 10];                      // the scrim's base color
+  const v = view || {x: 0, y: 0, w: img.width, h: img.height};
+  const w = v.w * (1 + 2 * scrim.inset), h = v.h * (1 + 2 * scrim.inset);   // the box the gradient is drawn in
+  const cx = v.x - v.w * scrim.inset + w * scrim.cx, cy = v.y - v.h * scrim.inset + h * scrim.cy;
+  const alphaAt = (x, y) => {                    // strongest at the center, nothing past the last stop
+    const t = Math.hypot((x - cx) / (w * scrim.rx), (y - cy) / (h * scrim.ry)), s = scrim.stops;
+    const n = s.findIndex(([at]) => t <= at);
+    if (n < 1) return (n ? s[s.length - 1][1] : s[0][1]) * scrim.strength;
+    const [from, a] = s[n - 1], [to, b] = s[n];
+    return (a + (b - a) * (t - from) / (to - from)) * scrim.strength;
+  };
+  const base = [5, 5, 10];                       // the scrim's base color
   let worst = 0;
   for (let i = 0; i < d.length; i += 4) {
-    const px = [0, 1, 2].map(j => d[i + j] * (1 - scrimAlpha) + scrim[j] * scrimAlpha);
+    const n = i / 4, a = alphaAt(zone.x + n % across + .5, zone.y + Math.floor(n / across) + .5);
+    const px = [0, 1, 2].map(j => d[i + j] * (1 - a) + base[j] * a);
     worst = Math.max(worst, lum(px));            // lightest pixel, the worst case for light text
   }
   const lt = lum(textColor);
@@ -308,7 +323,7 @@ async function auditFrame(src, zone, scrimAlpha, textColor) {
 
 Run it through the browser tool on the previewed page. If fetching from `review/` is blocked, copy the frames into `assets/audit/` for the audit and delete that folder before anything is zipped.
 
-3. Every band's returned ratio must be at least 3.5:1. A failing band gets a deeper peak alpha on its scrim, then a re-audit against the same worst frame.
+3. Every band's returned ratio must be at least 3.5:1. A failing band gets a deeper scrim, then a re-audit against the same worst frame. Raise the middle stop along with the peak: the lightest pixel is usually away from the center, where the peak does not reach.
 
 ## Text choreography (an entrance personality per beat)
 

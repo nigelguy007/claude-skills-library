@@ -3,5 +3,5 @@
   "source_commit": null,
   "vendored_at": "2027-01-01T00:00:00Z",
   "security_scan": "clean (0 HIGH, 0 INFO): seven markdown files, no scripts",
-  "notes": "Uploaded zip, byte for byte. No licence was included; see README.md."
+  "notes": "Uploaded zip, with two fixes of ours listed in README.md; the other five files are byte for byte. No licence was included; see README.md."
 }
