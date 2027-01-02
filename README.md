@@ -1,6 +1,6 @@
 # claude-skills-library
 
-About 3,040 [Claude Code](https://claude.com/claude-code) skills collected from open-source repositories, plus a one-command installer that puts them all in `~/.claude/skills` so every project can use them.licensed and copyrighted  by Juliemango.ai
+About 3,040 [Claude Code](https://claude.com/claude-code) skills collected from open-source repositories, plus a one-command installer that puts them all in `~/.claude/skills` so every project can use them.
 
 - Skills live under [`skills/`](skills/), namespaced by origin as `skills/<owner>_<repo>/...`.
 - [`SKILLS.md`](SKILLS.md) lists every skill, its source repository and what triggers it.
@@ -27,9 +27,10 @@ Restart Claude Code afterwards. Run the same command again to update.
 `install.sh` registers a Claude Code SessionStart hook (`scripts/autoupdate.sh`). Whenever a session starts or resumes, it checks this repo's default branch at most once an hour. If `main` has moved, it fast-forwards the local clone and reinstalls the skills in the background. Anyone who installed with `bootstrap.sh` (family machines included) gets merges to `main` without re-running anything after their next install.
 
 - It only fast-forwards. A clone with local edits or commits is left alone, and the reason is written to `~/.claude/skills-autoupdate.log`.
+- The same check updates the `marketing-skills` plugin ([coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)) where it is already installed; it never adds it. A new version loads in the next session, or straight away after `/reload-plugins`. To cover another plugin, add it to `AUTOUPDATE_PLUGINS` in `scripts/autoupdate.sh`.
 - Run an update immediately: `bash ~/claude-skills-library/scripts/autoupdate.sh --now`.
 - Opt out: `SKIP_AUTOUPDATE=1 ./install.sh` (no hook), or `SKILLS_AUTOUPDATE=0` in the environment (hook does nothing).
-- Trust: this runs code from `main` on every machine that installed the library, so anyone who can push to `main` can change what runs there. Keep write access to this repo tight.
+- Trust: this runs code from `main` on every machine that installed the library, so anyone who can push to `main` can change what runs there. Keep write access to this repo tight. The plugin update extends that trust to `coreyhaines31/marketingskills`: whatever is pushed there reaches those machines unreviewed.
 - Cloud sessions whose container is still running from before the hook existed: ask Claude to run the `sync-skill-sessions` skill, which messages only those sessions.
 
 - Skills already in `~/.claude/skills` are never overwritten. Name collisions are installed as `<owner>_<repo>_<name>`.
