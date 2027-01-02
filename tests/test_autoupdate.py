@@ -1,4 +1,5 @@
-"""The SessionStart auto-update must leave newskills2026 versions in place."""
+"""The SessionStart auto-update keeps newskills2026 versions and refreshes plugins."""
+import json
 import os
 import shutil
 import subprocess
@@ -15,6 +16,12 @@ for src in "$here"/skills/*/; do
   rm -rf "$target"; cp -R "$src" "$target"; touch "$target/.juliemango-newskills"
 done
 echo run >> "$HOME/newskills-runs"
+"""
+
+PLUGIN = "marketing-skills@marketingskills"
+FAKE_CLAUDE = """#!/usr/bin/env bash
+echo "$*" >> "$HOME/claude-calls"
+exit "${FAKE_CLAUDE_EXIT:-0}"
 """
 
 
@@ -40,7 +47,12 @@ class AutoupdateTest(unittest.TestCase):
         self.dest.mkdir(parents=True)
         self.env = {
             **os.environ, "HOME": str(self.home), "CLAUDE_SKILLS_DIR": str(self.dest),
+            "PATH": f"{self.home / 'bin'}{os.pathsep}{os.environ['PATH']}",
         }
+        fake_claude = self.home / "bin" / "claude"
+        fake_claude.parent.mkdir()
+        fake_claude.write_text(FAKE_CLAUDE)
+        fake_claude.chmod(0o755)
         for name in ("SKILLS_AUTOUPDATE", "SKIP_NEWSKILLS"):
             self.env.pop(name, None)
 
@@ -84,6 +96,15 @@ class AutoupdateTest(unittest.TestCase):
         log = self.home / "newskills-runs"
         return len(log.read_text().split()) if log.exists() else 0
 
+    def install_plugin(self):
+        record = self.home / ".claude" / "plugins" / "installed_plugins.json"
+        record.parent.mkdir(parents=True)
+        record.write_text(json.dumps({"plugins": {PLUGIN: [{"scope": "user"}]}}))
+
+    def claude_calls(self):
+        log = self.home / "claude-calls"
+        return log.read_text().splitlines() if log.exists() else []
+
     def test_library_update_keeps_newskills_version(self):
         self.install_library()
         self.install_newskills()
@@ -124,6 +145,32 @@ class AutoupdateTest(unittest.TestCase):
         self.install_library()
         self.publish_library_v2()
         self.assertIn("newskills2026 install failed", self.autoupdate())
+
+    def test_installed_plugin_is_updated_after_its_marketplace(self):
+        self.install_plugin()
+        self.autoupdate()
+        self.assertEqual(self.claude_calls(), [
+            "plugin marketplace update marketingskills",
+            f"plugin update {PLUGIN}",
+        ])
+
+    def test_plugin_is_updated_even_when_the_library_has_local_edits(self):
+        self.install_plugin()
+        (self.library / "install_global_skills.py").write_text("# edited\n")
+        self.assertIn("skipped: the checkout has local edits", self.autoupdate())
+        self.assertEqual(len(self.claude_calls()), 2)
+
+    def test_plugin_is_not_added_where_it_was_never_installed(self):
+        self.autoupdate()
+        self.assertEqual(self.claude_calls(), [])
+
+    def test_failed_plugin_update_is_logged_and_does_not_stop_the_library_update(self):
+        self.install_plugin()
+        self.install_library()
+        self.publish_library_v2()
+        output = self.autoupdate(FAKE_CLAUDE_EXIT="1", SKIP_NEWSKILLS="1")
+        self.assertIn(f"plugin update failed: {PLUGIN}", output)
+        self.assertIn("library v2", self.shared())
 
 
 if __name__ == "__main__":

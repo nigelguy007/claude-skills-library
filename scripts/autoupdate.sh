@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 #
-# Keep ~/.claude/skills in step with this library's default branch.
+# Keep ~/.claude/skills in step with this library's default branch, and the
+# plugins in AUTOUPDATE_PLUGINS in step with their marketplaces.
 #
 # install.sh registers this as a Claude Code SessionStart hook, so it runs
 # whenever a session starts or resumes, on cloud sessions and on local
@@ -16,7 +17,8 @@
 #   SKIP_NEWSKILLS=1                    leave newskills2026 out
 #
 # Safety: it only fast-forwards. A checkout with local edits or local commits
-# is left alone and the reason is logged.
+# is left alone and the reason is logged. Plugins are only updated where they
+# are already installed, never added.
 
 [ "${SKILLS_AUTOUPDATE:-1}" = "0" ] && exit 0
 
@@ -24,8 +26,23 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 LOG="${HOME}/.claude/skills-autoupdate.log"
 STAMP="${REPO}/.git/autoupdate-last-check"
 INTERVAL="${SKILLS_AUTOUPDATE_INTERVAL:-3600}"
+# Claude Code's own plugin auto-update is off wherever DISABLE_AUTOUPDATER is
+# set, which includes cloud sessions, so these are updated here instead.
+AUTOUPDATE_PLUGINS="marketing-skills@marketingskills"
+INSTALLED_PLUGINS="${HOME}/.claude/plugins/installed_plugins.json"
 FORCE=0
 [ "${1:-}" = "--now" ] && FORCE=1
+
+update_plugins() {
+  command -v claude >/dev/null 2>&1 || return 0
+  local plugin
+  for plugin in $AUTOUPDATE_PLUGINS; do
+    grep -qF "\"$plugin\"" "$INSTALLED_PLUGINS" 2>/dev/null || continue
+    claude plugin marketplace update "${plugin#*@}" </dev/null \
+      && claude plugin update "$plugin" </dev/null \
+      || echo "plugin update failed: $plugin"
+  done
+}
 
 update() {
   set +e
@@ -41,6 +58,7 @@ update() {
   echo "$now" > "$STAMP"
 
   echo "--- $(date -u '+%Y-%m-%dT%H:%M:%SZ') checking $REPO"
+  update_plugins
   if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
     echo "skipped: the checkout has local edits"
     return 0
