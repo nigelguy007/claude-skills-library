@@ -84,6 +84,8 @@ It also runs [`scripts/setup_coverage.sh`](scripts/setup_coverage.sh), which pip
 
 [`agents/nigelguy007_search-studio/`](agents/nigelguy007_search-studio/) adds `seo-aeo-agent`, which runs the 23 SEO and AEO modules in the `/seo-aeo` skill, one at a time or as a full run with a ledger. Install it with `./install.sh --agents --source nigelguy007_search-studio`.
 
+[`agents/nigelguy007_klint-studio/`](agents/nigelguy007_klint-studio/) adds 22 marketing specialists built from Klint AI playbooks plus `klint-orchestrator`, run by the `/klint` skill. Install them with `./install.sh --agents --source nigelguy007_klint-studio`.
+
 They are **not** installed by default. Every installed agent's description goes into every Claude Code session, so 282 of them cost context and make Claude pick the wrong one more often. Install only the divisions you use:
 
 ```bash
